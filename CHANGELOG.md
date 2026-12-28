@@ -1,0 +1,22 @@
+# Changelog
+
+## v0.3: Live demo and an accuracy check (December 2026)
+
+- **Live demo.** The app now runs entirely in the browser, so it can be hosted for free on GitHub Pages.
+- **Accuracy check.** `npm run backtest` replays the 2018, 2022 and 2026 World Cups. The results are published, good and bad.
+- **Fixed: search.** Searching "Spain" and pressing Enter chose Central Spain. Names that start with your search now come first.
+- **Fixed: home advantage label.** It said +20%. The model adds 12 points.
+- **Fixed: World Cup goals** for Messi, Mbappé, Ronaldo, Kane and Griezmann.
+- **Fixed: failed downloads.** If the results can't load, the app says so and keeps the previous teams.
+- **Fixed: odds bar.** It no longer leaves a gap when rounded numbers add up to 99%.
+- **New README and docs.** The old README described formulas the code didn't use. The new pages describe what it does.
+- Eight automated tests, a new icon and the MIT license.
+
+## v0.2 (June to November 2026)
+
+- Three-part prediction model, rivalry chart, knockout view and player section.
+- Match data updated automatically every night, from July 24.
+
+## v0.1 (June 13, 2026)
+
+- Project created.

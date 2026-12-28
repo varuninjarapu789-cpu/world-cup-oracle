@@ -7,11 +7,14 @@
    used sparingly for staggered card entrance and the ripple drift, with reduced-
    motion respected throughout.
 ============================================================================= */
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useSyncExternalStore } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import type { Prediction } from "@/lib/oracle";
 
 const COPPER = "#b87333";
+const noop = () => () => {};
+// False on the server and during hydration, true afterwards.
+const useMounted = () => useSyncExternalStore(noop, () => true, () => false);
 const clampN = (x: number, lo: number, hi: number) => (x < lo ? lo : x > hi ? hi : x);
 
 export function VisualIntelligence({
@@ -32,8 +35,7 @@ export function VisualIntelligence({
   const reduce = useReducedMotion();
   // Gate Framer Motion behind mount: the server (and first client render) emit
   // plain markup, so hydration matches exactly; motion attaches afterwards.
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  const mounted = useMounted();
   const animate = mounted && !reduce;
 
   return (
@@ -123,8 +125,7 @@ function ChaosRipple({ chaos, reduce }: { chaos: number; reduce: boolean }) {
   // Drift is rendered only after mount, so SSR and first client render match
   // (no hydration mismatch). SMIL translate uses SVG user units, so a 0..400
   // path drifting -200 loops seamlessly. Honors reduced-motion.
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  const mounted = useMounted();
   const d = useMemo(() => ripplePath(chaos / 100), [chaos]);
   return (
     <svg viewBox="0 0 200 100" preserveAspectRatio="none" className="h-24 w-full">

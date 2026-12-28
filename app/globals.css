@@ -19,8 +19,8 @@
   --color-copper: oklch(0.78 0.12 82);
   --color-plum: oklch(0.64 0.13 318);
 
-  --font-display: var(--font-archivo);
-  --font-mono: var(--font-geist-mono);
+  --font-display: "Archivo Variable", sans-serif;
+  --font-mono: "Geist Mono Variable", monospace;
 }
 
 body {

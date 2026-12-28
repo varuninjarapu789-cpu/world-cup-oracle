@@ -53,12 +53,14 @@ export function VenueSelect({
   }, [open]);
 
   useEffect(() => {
-    if (open) {
-      setQuery("");
-      setActive(0);
-      inputRef.current?.focus();
-    }
+    if (open) inputRef.current?.focus();
   }, [open]);
+
+  const toggle = () => {
+    setQuery("");
+    setActive(0);
+    setOpen((o) => !o);
+  };
 
   const commit = (venue: string) => {
     onChange(venue);
@@ -106,7 +108,7 @@ export function VenueSelect({
     <div ref={rootRef} className="relative">
       <button
         type="button"
-        onClick={() => setOpen((o) => !o)}
+        onClick={toggle}
         aria-haspopup="listbox"
         aria-expanded={open}
         className="group flex items-center gap-1.5 font-mono text-[0.62rem] uppercase tracking-[0.22em] text-muted transition-colors hover:text-ink"

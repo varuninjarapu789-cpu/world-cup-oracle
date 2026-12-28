@@ -1,0 +1,22 @@
+# Known limitations
+
+## The model
+
+- **It isn't proven.** It did well in 2026 but lost to a simple rule in 2018 and 2022. See [accuracy](ACCURACY.md).
+- **Odds include matches already played.** Spain against Argentina now counts the 2026 final. To see what the model would have said beforehand, use the backtest.
+- **It doesn't know who is playing.** Injuries, squads, managers and tactics aren't included. The player section doesn't affect the odds.
+- **Every opponent counts the same.** Beating a weak team adds as much form as beating a strong one.
+- **The venue is only a label.** Choosing a city doesn't change the odds. The neutral ground switch does.
+
+## The app
+
+- **It covers one match at a time.** It doesn't simulate a full tournament.
+- **Some players are missing.** 10 teams have player details. The rest show "No icons catalogued".
+- **Some choices aren't national teams.** The data includes regional sides such as Central Spain.
+- **World Cup goals are typed in by hand,** counted through the 2026 final.
+
+## Not tested yet
+
+- Safari, Firefox and real phones. Phone and tablet sizes were checked in Chrome only.
+- Screen readers. Some small grey text is likely hard to read.
+- Usability with real people.

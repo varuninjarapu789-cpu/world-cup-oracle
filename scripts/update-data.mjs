@@ -3,19 +3,19 @@
 // Pulls the latest international-results CSV from the upstream repo, validates
 // it, safely overwrites data/results.csv, then rebuilds so the dashboard
 // re-prerenders with the fresh rows. The build re-reads the data through
-// loadResults(), which applies our strict (date + sorted teams) de-duplication
+// parseResults(), which applies our strict (date + sorted teams) de-duplication
 // at read time — so the on-disk file stays the raw upstream source of truth
 // while the rendered output is sanitized.
 //
 // NOTE: the source repo is "international_results" (underscore). The hyphenated
 // "international-football-results" name 404s.
-const fs = require("node:fs");
-const path = require("node:path");
-const { execSync } = require("node:child_process");
+import fs from "node:fs";
+import path from "node:path";
+import { execSync } from "node:child_process";
 
 const SOURCE_URL =
   "https://raw.githubusercontent.com/martj42/international_results/master/results.csv";
-const TARGET = path.join(__dirname, "..", "data", "results.csv");
+const TARGET = path.join(import.meta.dirname, "..", "data", "results.csv");
 const EXPECTED_HEADER =
   "date,home_team,away_team,home_score,away_score,tournament,city,country,neutral";
 

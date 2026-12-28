@@ -2,7 +2,8 @@
    Generational Icon Vault — curated player reference data.
    Hand-authored (not derived from the match dataset): legacy legends + active
    2026-era stars per nation, each with an Impact Metric block. "Clutch Rating"
-   is an intentionally subjective 0–100 score; WC Goals / Trophies are factual.
+   is an intentionally subjective 0–100 score; WC Goals / Trophies are factual,
+   with goals counted through the 2026 final.
 ============================================================================= */
 
 export type ImpactMetric = { label: string; value: string };
@@ -34,15 +35,15 @@ export const PLAYERS: Record<string, Player[]> = {
   Argentina: [
     { name: "Diego Maradona", era: "1980s", number: 10, status: "legacy", metric: { label: "WC Goals", value: "8" } },
     { name: "Gabriel Batistuta", era: "1990s", number: 9, status: "legacy", metric: { label: "WC Goals", value: "10" } },
-    { name: "Lionel Messi", era: "Modern", number: 10, status: "active", metric: { label: "WC Goals", value: "13" } },
+    { name: "Lionel Messi", era: "Modern", number: 10, status: "active", metric: { label: "WC Goals", value: "21" } },
     { name: "Julián Álvarez", era: "Modern", number: 9, status: "active", metric: { label: "Clutch Rating", value: "88" } },
     { name: "Lautaro Martínez", era: "Modern", number: 22, status: "active", metric: { label: "Clutch Rating", value: "85" } },
   ],
   France: [
     { name: "Zinedine Zidane", era: "2000s", number: 10, status: "legacy", metric: { label: "Trophies", value: "WC 1998" } },
     { name: "Michel Platini", era: "1980s", number: 10, status: "legacy", metric: { label: "Clutch Rating", value: "90" } },
-    { name: "Kylian Mbappé", era: "Modern", number: 10, status: "active", metric: { label: "WC Goals", value: "12" } },
-    { name: "Antoine Griezmann", era: "Modern", number: 7, status: "active", metric: { label: "WC Goals", value: "6" } },
+    { name: "Kylian Mbappé", era: "Modern", number: 10, status: "active", metric: { label: "WC Goals", value: "22" } },
+    { name: "Antoine Griezmann", era: "Modern", number: 7, status: "active", metric: { label: "WC Goals", value: "4" } },
     { name: "Aurélien Tchouaméni", era: "Modern", number: 8, status: "active", metric: { label: "Clutch Rating", value: "84" } },
   ],
   Germany: [
@@ -55,7 +56,7 @@ export const PLAYERS: Record<string, Player[]> = {
   Portugal: [
     { name: "Eusébio", era: "1960s", number: 13, status: "legacy", metric: { label: "WC Goals", value: "9" } },
     { name: "Luís Figo", era: "2000s", number: 7, status: "legacy", metric: { label: "Clutch Rating", value: "88" } },
-    { name: "Cristiano Ronaldo", era: "Modern", number: 7, status: "active", metric: { label: "WC Goals", value: "8" } },
+    { name: "Cristiano Ronaldo", era: "Modern", number: 7, status: "active", metric: { label: "WC Goals", value: "11" } },
     { name: "Bruno Fernandes", era: "Modern", number: 8, status: "active", metric: { label: "Clutch Rating", value: "86" } },
     { name: "Rafael Leão", era: "Modern", number: 10, status: "active", metric: { label: "Clutch Rating", value: "83" } },
   ],
@@ -70,7 +71,7 @@ export const PLAYERS: Record<string, Player[]> = {
     { name: "Bobby Charlton", era: "1960s", number: 9, status: "legacy", metric: { label: "Trophies", value: "WC 1966" } },
     { name: "Gary Lineker", era: "1980s", number: 10, status: "legacy", metric: { label: "WC Goals", value: "10" } },
     { name: "Jude Bellingham", era: "Modern", number: 10, status: "active", metric: { label: "Clutch Rating", value: "90" } },
-    { name: "Harry Kane", era: "Modern", number: 9, status: "active", metric: { label: "WC Goals", value: "6" } },
+    { name: "Harry Kane", era: "Modern", number: 9, status: "active", metric: { label: "WC Goals", value: "14" } },
     { name: "Bukayo Saka", era: "Modern", number: 7, status: "active", metric: { label: "Clutch Rating", value: "85" } },
   ],
   Netherlands: [
