@@ -34,7 +34,7 @@ export function StageSelect({
         onClick={() => setOpen((o) => !o)}
         aria-haspopup="listbox"
         aria-expanded={open}
-        className="group flex items-center gap-1.5 font-mono text-[0.62rem] uppercase tracking-[0.22em] text-ink transition-colors hover:text-copper"
+        className="group flex items-center gap-1.5 font-mono text-[0.75rem] uppercase tracking-[0.1em] text-ink transition-colors hover:text-copper"
       >
         {value}
         <span
@@ -60,7 +60,7 @@ export function StageSelect({
                     onChange(opt);
                     setOpen(false);
                   }}
-                  className={`flex w-full items-center justify-between gap-3 px-3 py-2 text-left font-mono text-[0.62rem] uppercase tracking-[0.12em] transition-colors hover:bg-surface ${
+                  className={`flex w-full items-center justify-between gap-3 px-3 py-2 text-left font-mono text-[0.75rem] uppercase tracking-[0.08em] transition-colors hover:bg-surface ${
                     selected ? "text-copper" : "text-muted"
                   }`}
                 >

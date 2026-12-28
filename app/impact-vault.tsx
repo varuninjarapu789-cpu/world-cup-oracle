@@ -32,7 +32,7 @@ export function ImpactVault({ teamA, teamB }: { teamA: string; teamB: string }) 
 
   return (
     <section className="mx-auto w-full max-w-[1500px] border-t border-line/80 px-6 py-10 sm:px-10">
-      <h3 className="mb-6 text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-ink">
+      <h3 className="mb-6 text-[0.8rem] font-semibold uppercase tracking-[0.1em] text-ink">
         Generational Impact Vault
       </h3>
 
@@ -79,13 +79,13 @@ function TeamColumn({
     <div className="bg-canvas px-5 py-5">
       <div className="mb-5 flex items-baseline justify-between">
         <span className="font-display text-base font-bold uppercase tracking-tight text-ink">{team}</span>
-        <span className={`font-mono text-[0.54rem] uppercase tracking-[0.16em] ${accent}`}>
+        <span className={`font-mono text-[0.7rem] uppercase tracking-[0.08em] ${accent}`}>
           {players.length} icons
         </span>
       </div>
 
       {players.length === 0 ? (
-        <p className="text-[0.56rem] uppercase tracking-[0.18em] text-faint">No icons catalogued</p>
+        <p className="text-[0.7rem] uppercase tracking-[0.08em] text-faint">No icons catalogued</p>
       ) : (
         <div className="flex flex-col gap-5">
           <IconGroup label="Active · 2026" players={active} side={side} selected={selected} onToggle={onToggle} />
@@ -112,7 +112,7 @@ function IconGroup({
   if (players.length === 0) return null;
   return (
     <div className="flex flex-col gap-2.5">
-      <span className="text-[0.52rem] uppercase tracking-[0.2em] text-faint">{label}</span>
+      <span className="text-[0.7rem] uppercase tracking-[0.08em] text-faint">{label}</span>
       <div className="flex flex-wrap gap-4">
         {players.map((p) => (
           <VaultJersey
@@ -137,9 +137,9 @@ function VaultJersey({
   onClick: () => void;
 }) {
   const active = player.status === "active";
-  const stroke = active ? COPPER : "#6b6b6b";
+  const stroke = active ? COPPER : "#9a958a";
   // Retired legends ghost out (low-opacity charcoal); active stars stay crisp copper.
-  const opacity = active ? "opacity-100" : isSelected ? "opacity-90" : "opacity-30 hover:opacity-70";
+  const opacity = active ? "opacity-100" : isSelected ? "opacity-90" : "opacity-90";
 
   return (
     <button
@@ -147,7 +147,7 @@ function VaultJersey({
       onClick={onClick}
       aria-pressed={isSelected}
       title={`${player.name} · #${player.number}`}
-      className={`group flex w-14 flex-col items-center gap-1.5 transition-opacity duration-200 ${opacity}`}
+      className={`group flex w-20 flex-col items-center gap-1.5 transition-opacity duration-200 ${opacity}`}
     >
       <svg
         viewBox="0 0 32 32"
@@ -175,7 +175,7 @@ function VaultJersey({
         </text>
       </svg>
       <span
-        className={`w-full truncate text-center text-[0.5rem] uppercase tracking-[0.08em] ${
+        className={`w-full text-center leading-tight text-[0.7rem] uppercase tracking-[0.08em] ${
           active ? "text-muted" : "text-faint"
         } ${isSelected ? "text-copper" : ""}`}
       >
@@ -192,12 +192,12 @@ function PlayerDrawer({ player, side }: { player: Player; side: "a" | "b" }) {
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
         <span aria-hidden className={`mr-1 inline-block size-2 self-center ${accent}`} />
         <span className="font-display text-lg font-bold uppercase tracking-tight text-ink">{player.name}</span>
-        <span className="font-mono text-[0.56rem] uppercase tracking-[0.18em] text-faint">
+        <span className="font-mono text-[0.7rem] uppercase tracking-[0.08em] text-faint">
           #{player.number} · {player.era} · {player.status === "active" ? "Active" : "Legacy"}
         </span>
       </div>
       <div className="flex items-baseline gap-2">
-        <span className="text-[0.56rem] uppercase tracking-[0.18em] text-faint">{player.metric.label}</span>
+        <span className="text-[0.7rem] uppercase tracking-[0.08em] text-faint">{player.metric.label}</span>
         <span className="font-display text-xl font-bold tabular-nums tracking-tight text-copper">
           {player.metric.value}
         </span>

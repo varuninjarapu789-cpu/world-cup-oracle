@@ -42,16 +42,16 @@ function Masthead() {
       <div className="mx-auto flex w-full max-w-[1500px] items-center justify-between gap-4 px-6 py-4 sm:px-10">
         <div className="flex min-w-0 items-center gap-3">
           <span aria-hidden className="block size-2.5 shrink-0 bg-copper" />
-          <span className="truncate text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-ink sm:tracking-[0.32em]">
+          <h1 className="truncate text-[0.8rem] font-semibold uppercase tracking-[0.08em] text-ink sm:tracking-[0.1em]">
             World Cup Oracle
-          </span>
+          </h1>
         </div>
-        <div className="flex shrink-0 items-center gap-5 text-[0.62rem] uppercase tracking-[0.24em] text-faint">
+        <div className="flex shrink-0 items-center gap-5 text-[0.75rem] uppercase tracking-[0.1em] text-faint">
           <span className="hidden sm:inline">Simulation Engine</span>
           <span aria-hidden className="hidden h-3 w-px bg-line sm:block" />
           <span className="flex items-center gap-2 text-muted">
             <span aria-hidden className="live-dot block size-1.5 rounded-full bg-copper" />
-            <span className="hidden sm:inline">Live Model · </span>v0.4
+            <span className="hidden sm:inline">Live Model · </span>v0.5
           </span>
         </div>
       </div>
@@ -62,7 +62,7 @@ function Masthead() {
 function Footer() {
   return (
     <footer className="border-t border-line/80">
-      <div className="mx-auto flex w-full max-w-[1500px] flex-wrap items-center justify-between gap-2 px-6 py-4 text-[0.58rem] uppercase tracking-[0.22em] text-faint sm:px-10">
+      <div className="mx-auto flex w-full max-w-[1500px] flex-wrap items-center justify-between gap-2 px-6 py-4 text-[0.7rem] uppercase tracking-[0.1em] text-faint sm:px-10">
         <span>Oracle Engine · Weighted Historical Projection</span>
         <span className="flex items-center gap-2">
           <span aria-hidden className="block size-1.5 bg-copper" />

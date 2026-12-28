@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.5: Easier to read (December 2026)
+
+- **Opens on Machine learning,** the more accurate model. Rules is one click away.
+- **Readable text.** Small labels are larger, grey text is brighter and player names are no longer cut off.
+- **Accessibility.** An automated scan (axe) finds no issues at desktop, tablet and phone widths. It found contrast, heading and labeling problems before.
+- The Chaos chart now says when it doesn't apply.
+- New [case study](docs/case-study/CASE_STUDY.md).
+
 ## v0.4: Machine learning (December 2026)
 
 - **New model that learns from the data.** Switch between Rules and Machine learning above the odds.

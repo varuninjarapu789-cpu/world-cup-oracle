@@ -11,13 +11,13 @@
 
   /* Ink ramp — warm off-white down to faint grid grey */
   --color-ink: oklch(0.93 0.01 85);
-  --color-muted: oklch(0.68 0.012 85);
-  --color-faint: oklch(0.5 0.01 85);
+  --color-muted: oklch(0.78 0.012 85);
+  --color-faint: oklch(0.66 0.01 85);
   --color-line: oklch(0.32 0.006 80);
 
   /* Accents — copper/gold favourite, deep plum challenger */
   --color-copper: oklch(0.78 0.12 82);
-  --color-plum: oklch(0.64 0.13 318);
+  --color-plum: oklch(0.7 0.13 318);
 
   --font-display: "Archivo Variable", sans-serif;
   --font-mono: "Geist Mono Variable", monospace;

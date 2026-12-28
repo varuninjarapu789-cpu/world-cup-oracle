@@ -12,20 +12,20 @@ A match predictor built on more than 50,000 international results, and tested ag
 
 Free. No key, no sign-up, nothing saved.
 
-<a href="https://varuninjarapu789-cpu.github.io/world-cup-oracle/"><img src="screenshots/hero.jpg" width="860" alt="Spain against Argentina in the final, with odds and three sliders"></a>
+<a href="https://varuninjarapu789-cpu.github.io/world-cup-oracle/"><img src="screenshots/hero.jpg" width="860" alt="Spain against Argentina in the final, with odds from the machine learning model, team ratings and recent form"></a>
 
-<a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.4-E5A96D?style=flat-square" alt="Version 0.4"></a>
+<a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.5-E5A96D?style=flat-square" alt="Version 0.5"></a>
 <a href="docs/testing/ACCURACY.md"><img src="https://img.shields.io/badge/2026_World_Cup-70%20of%20104%20right-34D399?style=flat-square" alt="70 of 104 matches of the 2026 World Cup called right"></a>
 <a href="https://github.com/martj42/international_results"><img src="https://img.shields.io/badge/data-1872%20to%20today-8B909B?style=flat-square" alt="Match data from 1872 to today"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-8B909B?style=flat-square" alt="MIT license"></a>
 
 </div>
 
-| Explore the product | Explore the technology |
-|---|---|
-| [Live demo](https://varuninjarapu789-cpu.github.io/world-cup-oracle/) | [How the prediction works](docs/engineering/HOW_IT_WORKS.md) |
-| [Key features](#key-features) | [How accurate it is](docs/testing/ACCURACY.md) |
-| [What changed](CHANGELOG.md) | [Known limitations](docs/testing/KNOWN_LIMITATIONS.md) |
+| Explore the product | Explore the product journey | Explore the technology |
+|---|---|---|
+| [Live demo](https://varuninjarapu789-cpu.github.io/world-cup-oracle/) | [Case study](docs/case-study/CASE_STUDY.md) | [How the prediction works](docs/engineering/HOW_IT_WORKS.md) |
+| [Key features](#key-features) | [What changed](CHANGELOG.md) | [How accurate it is](docs/testing/ACCURACY.md) |
+| [Quick start](#quick-start) | [Why I built it](#why-i-built-it) | [Known limitations](docs/testing/KNOWN_LIMITATIONS.md) |
 
 ## The problem
 
@@ -35,14 +35,14 @@ Most match predictions give you a number and no way to question it. You can't se
 
 World Cup Oracle shows the odds beside the history behind them, and gives you two ways to predict:
 
-1. **Rules.** Weights set by hand, using past meetings, recent form and match conditions. Three sliders let you change what matters.
-2. **Machine learning.** Weights learned from 26,049 matches since 2000. It shows the team ratings and form behind each prediction.
+1. **Machine learning.** Weights learned from 26,049 matches since 2000. It shows the team ratings and form behind each prediction.
+2. **Rules.** Weights set by hand, using past meetings, recent form and match conditions. Three sliders let you change what matters.
 
 ## Key features
 
 <table>
   <tr>
-    <td width="50%"><img src="screenshots/odds.jpg" alt="A switch between Rules and Machine learning, above odds of Spain 58 percent and Argentina 42 percent"></td>
+    <td width="50%"><img src="screenshots/odds.jpg" alt="A switch between Rules and Machine learning, above odds of Spain 63 percent and Argentina 37 percent"></td>
     <td width="50%"><img src="screenshots/history.jpg" alt="Latest meeting, average goals, clean sheets and biggest win"></td>
   </tr>
   <tr>
@@ -67,7 +67,7 @@ Choose from 337 teams, six tournament stages and any venue in the data. It works
 
 I wanted to find out whether I could build a prediction model, and to learn by putting the ideas into practice. I built it with Claude.
 
-I started with rules written by hand. When I [tested them against real World Cups](#how-accurate-is-it), a simpler rule did just as well. So the next version learns from the data instead, and it did better in all three tournaments.
+I started with rules written by hand. When I [tested them against real World Cups](#how-accurate-is-it), a simpler rule did just as well. So the next version learns from the data instead, and it did better in all three tournaments. The full story is in the **[case study](docs/case-study/CASE_STUDY.md)**.
 
 ## How accurate is it?
 
@@ -114,7 +114,7 @@ Open `http://localhost:3000`.
 | [`lib`](lib) | Both prediction models and the data reader |
 | [`data`](data) | Match results, goalscorers and shootouts |
 | [`config`](config) | Player details |
-| [`docs`](docs) | How it works, accuracy, limitations and design files |
+| [`docs`](docs) | Case study, how it works, accuracy, limitations and design files |
 | [`tests`](tests), [`scripts`](scripts) | Automated checks, the backtest and data scripts |
 
 ## About the creator
