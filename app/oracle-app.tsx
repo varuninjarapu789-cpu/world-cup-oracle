@@ -3,10 +3,10 @@
 /* =============================================================================
    Oracle orchestrator (client). Owns every piece of interactive state: the two
    selected teams, neutral-ground flag, slider positions, and the customisable
-   reset baseline. Team changes recompute the analysis via a server action;
+   reset baseline. Team changes recompute the analysis in the browser;
    sliders and the neutral toggle re-run the pure predict() instantly.
 ============================================================================= */
-import { useMemo, useState, useTransition } from "react";
+import { useMemo, useRef, useState } from "react";
 import {
   predict,
   type FixtureAnalysis,
@@ -14,7 +14,7 @@ import {
   type LatestMeeting,
   type TeamForm,
 } from "@/lib/oracle";
-import { analyzeFixtureAction } from "./actions";
+import { loadFixture } from "@/lib/fixture";
 import { TeamSelect } from "./team-select";
 import { StageSelect } from "./stage-select";
 import { VenueSelect } from "./venue-select";
@@ -75,7 +75,9 @@ export function OracleApp({
   const [stage, setStage] = useState<string>(DEFAULT_STAGE.label);
   const [matchDate, setMatchDate] = useState<string>(DEFAULT_STAGE.date);
   const [venue, setVenue] = useState(DEFAULT_VENUE);
-  const [pending, startTransition] = useTransition();
+  const [pending, setPending] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const latestPick = useRef(0); // ignores an older answer that arrives late
 
   const knockout = (STAGES.find((s) => s.label === stage) ?? DEFAULT_STAGE).knockout;
 
@@ -97,17 +99,28 @@ export function OracleApp({
     if (next) setMatchDate(next.date);
   };
 
-  const pick = (side: "a" | "b", team: string) => {
+  const pick = async (side: "a" | "b", team: string) => {
     const a = side === "a" ? team : teamA;
     const b = side === "b" ? team : teamB;
     if (side === "a") setTeamA(team);
     else setTeamB(team);
-    startTransition(async () => {
-      const res = await analyzeFixtureAction(a, b);
+    const id = ++latestPick.current;
+    setPending(true);
+    setFailed(false);
+    try {
+      const res = await loadFixture(a, b);
+      if (id !== latestPick.current) return;
       setAnalysis(res.analysis);
       setLatestMeeting(res.latestMeeting);
       setBattlegrounds(res.battlegrounds);
-    });
+    } catch {
+      if (id !== latestPick.current) return;
+      // Never show one pair's numbers under another pair's names.
+      setTeamA(analysis.teamA);
+      setTeamB(analysis.teamB);
+      setFailed(true);
+    }
+    setPending(false);
   };
 
   const isBaseline =
@@ -176,6 +189,12 @@ export function OracleApp({
             <FlagStripe colors={kitB.flag} />
           </div>
         </div>
+
+        {failed && (
+          <p role="alert" className="border border-copper/70 px-4 py-3 text-xs text-ink">
+            Match results didn&apos;t load. Check your connection and pick the team again.
+          </p>
+        )}
 
         <div className="flex flex-col gap-6">
           <NeutralToggle neutral={neutral} onToggle={() => setNeutral((n) => !n)} host={teamA} />
@@ -435,7 +454,7 @@ function NeutralToggle({
         </span>
       </button>
       <span className="text-[0.58rem] uppercase tracking-[0.18em] text-faint">
-        {neutral ? "Neutral venue" : `${host} home · +20% edge`}
+        {neutral ? "Neutral venue" : `${host} home · +12 pt edge`}
       </span>
     </div>
   );

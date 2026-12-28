@@ -135,7 +135,7 @@ function ProbabilityBar({
           <div
             key={s.label}
             className={`relative ${s.bar} ${i > 0 ? "border-l border-canvas" : ""} transition-[width] duration-500 ease-out motion-reduce:transition-none`}
-            style={{ width: pct(s.value) }}
+            style={{ width: `${s.value * 100}%` }}
           >
             <span className="absolute left-2 top-1.5 font-mono text-[0.6rem] font-semibold uppercase tracking-[0.1em] text-canvas">
               {pct(s.value)}

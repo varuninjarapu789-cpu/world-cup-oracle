@@ -30,7 +30,10 @@ export function TeamSelect({
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const list = q ? options.filter((t) => t.toLowerCase().includes(q)) : options;
+    const matches = options.filter((t) => t.toLowerCase().includes(q));
+    // Names that start with the search come first, so "Spain" beats "Central Spain".
+    const starts = (t: string) => Number(t.toLowerCase().startsWith(q));
+    const list = q ? matches.sort((a, b) => starts(b) - starts(a)) : options;
     return list.slice(0, 60);
   }, [options, query]);
 
@@ -45,12 +48,14 @@ export function TeamSelect({
   }, [open]);
 
   useEffect(() => {
-    if (open) {
-      setQuery("");
-      setActive(0);
-      inputRef.current?.focus();
-    }
+    if (open) inputRef.current?.focus();
   }, [open]);
+
+  const toggle = () => {
+    setQuery("");
+    setActive(0);
+    setOpen((o) => !o);
+  };
 
   const commit = (team: string) => {
     onChange(team);
@@ -78,7 +83,7 @@ export function TeamSelect({
         <span className={`font-mono text-[0.7rem] tracking-[0.2em] ${accentText}`}>{index}</span>
         <button
           type="button"
-          onClick={() => setOpen((o) => !o)}
+          onClick={toggle}
           aria-haspopup="listbox"
           aria-expanded={open}
           className="group flex items-baseline gap-3 text-left"

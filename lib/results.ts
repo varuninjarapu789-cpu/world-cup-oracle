@@ -1,14 +1,6 @@
-// Server-only adapter: reads data/results.csv and parses it into MatchRow[].
-// Memoised at module scope so the 3.6 MB file is read and parsed once per server
-// process, never shipped to the client.
-import "server-only";
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
+// Reads the match-results CSV text. Pure: no file or network access here, so the
+// build, the browser and the tests all use exactly the same parsing.
 import type { LatestMeeting, MatchRow } from "./oracle";
-
-let cache: MatchRow[] | null = null;
-let teamCache: string[] | null = null;
-let venueCache: string[] | null = null;
 
 // Quote-aware CSV field splitter. Needed for city/country (indices 6–7), which
 // sit after quoted city names with embedded commas (e.g. "Washington, D.C.").
@@ -38,10 +30,7 @@ function parseCsvLine(line: string): string[] {
 
 // Every unique "City, Country" venue in the dataset, sorted. De-duped
 // case-insensitively (first canonical spelling wins), trimmed of artifacts.
-export function getVenues(): string[] {
-  if (venueCache) return venueCache;
-
-  const csv = readFileSync(join(process.cwd(), "data", "results.csv"), "utf8");
+export function getVenues(csv: string): string[] {
   const lines = csv.split("\n");
   const seen = new Set<string>();
   const venues: string[] = [];
@@ -61,16 +50,12 @@ export function getVenues(): string[] {
     }
   }
 
-  venueCache = venues.sort((a, b) => a.localeCompare(b));
-  return venueCache;
+  return venues.sort((a, b) => a.localeCompare(b));
 }
 
 // Every country that appears in the dataset (home or away), sorted. Includes
 // teams that only appear in unplayed fixtures, so the picker is complete.
-export function getUniqueTeams(): string[] {
-  if (teamCache) return teamCache;
-
-  const csv = readFileSync(join(process.cwd(), "data", "results.csv"), "utf8");
+export function getUniqueTeams(csv: string): string[] {
   const lines = csv.split("\n");
   // De-dupe case-insensitively (keeping the first canonical spelling) and trim
   // whitespace, so no ghost entries slip through formatting artifacts.
@@ -90,16 +75,14 @@ export function getUniqueTeams(): string[] {
     }
   }
 
-  teamCache = teams.sort((a, b) => a.localeCompare(b));
-  return teamCache;
+  return teams.sort((a, b) => a.localeCompare(b));
 }
 
 // The single most recent completed match between two teams, with full venue.
 // Scans newest-first (the file is chronological) and returns the first hit;
 // null if they have never played. Uses the quote-aware parser so city/country
 // (indices 6–7, after quoted city names) are read correctly.
-export function getLatestMeeting(teamA: string, teamB: string): LatestMeeting | null {
-  const csv = readFileSync(join(process.cwd(), "data", "results.csv"), "utf8");
+export function getLatestMeeting(csv: string, teamA: string, teamB: string): LatestMeeting | null {
   const lines = csv.split("\n");
 
   for (let i = lines.length - 1; i >= 1; i--) {
@@ -137,8 +120,7 @@ export function getLatestMeeting(teamA: string, teamB: string): LatestMeeting | 
 
 // Unique "City, Country" venues where two teams have played each other, ordered
 // by frequency (most-played first, then alphabetical). Empty if they never met.
-export function getMeetingVenues(teamA: string, teamB: string): string[] {
-  const csv = readFileSync(join(process.cwd(), "data", "results.csv"), "utf8");
+export function getMeetingVenues(csv: string, teamA: string, teamB: string): string[] {
   const lines = csv.split("\n");
   const counts = new Map<string, number>();
 
@@ -169,10 +151,7 @@ export function getMeetingVenues(teamA: string, teamB: string): string[] {
     .map(([label]) => label);
 }
 
-export function loadResults(): MatchRow[] {
-  if (cache) return cache;
-
-  const csv = readFileSync(join(process.cwd(), "data", "results.csv"), "utf8");
+export function parseResults(csv: string): MatchRow[] {
   const lines = csv.split("\n");
   const rows: MatchRow[] = [];
 
@@ -213,6 +192,5 @@ export function loadResults(): MatchRow[] {
     });
   }
 
-  cache = rows;
   return rows;
 }

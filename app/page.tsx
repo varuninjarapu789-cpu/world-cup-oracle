@@ -3,24 +3,19 @@
    Loads the team list and the initial (Brazil v Morocco) analysis at build
    time, then hands off to the client orchestrator for live, fully-dynamic play.
 ============================================================================= */
-import { analyzeFixture } from "@/lib/oracle";
-import {
-  getLatestMeeting,
-  getMeetingVenues,
-  getUniqueTeams,
-  getVenues,
-  loadResults,
-} from "@/lib/results";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { buildFixture } from "@/lib/fixture";
+import { getUniqueTeams, getVenues, parseResults } from "@/lib/results";
 import { OracleApp } from "./oracle-app";
 
 const INITIAL = { a: "Brazil", b: "Morocco" };
 
 export default function Home() {
-  const teams = getUniqueTeams();
-  const venues = getVenues();
-  const initialAnalysis = analyzeFixture(loadResults(), INITIAL.a, INITIAL.b);
-  const initialLatestMeeting = getLatestMeeting(INITIAL.a, INITIAL.b);
-  const initialBattlegrounds = getMeetingVenues(INITIAL.a, INITIAL.b);
+  const csv = readFileSync(join(process.cwd(), "data", "results.csv"), "utf8");
+  const teams = getUniqueTeams(csv);
+  const venues = getVenues(csv);
+  const initial = buildFixture(csv, parseResults(csv), INITIAL.a, INITIAL.b);
 
   return (
     <main className="relative isolate flex min-h-dvh flex-1 flex-col bg-canvas text-ink">
@@ -31,9 +26,9 @@ export default function Home() {
         teams={teams}
         venues={venues}
         initialTeams={INITIAL}
-        initialAnalysis={initialAnalysis}
-        initialLatestMeeting={initialLatestMeeting}
-        initialBattlegrounds={initialBattlegrounds}
+        initialAnalysis={initial.analysis}
+        initialLatestMeeting={initial.latestMeeting}
+        initialBattlegrounds={initial.battlegrounds}
       />
       <Footer />
     </main>
@@ -55,7 +50,7 @@ function Masthead() {
           <span aria-hidden className="hidden h-3 w-px bg-line sm:block" />
           <span className="flex items-center gap-2 text-muted">
             <span aria-hidden className="live-dot block size-1.5 rounded-full bg-copper" />
-            <span className="hidden sm:inline">Live Model · </span>v0.2
+            <span className="hidden sm:inline">Live Model · </span>v0.3
           </span>
         </div>
       </div>
