@@ -38,7 +38,11 @@ The new model learns its weights from the data. It rates every team from its pas
 | 2018 | **37 of 64** | 25 |
 | **All three** | **143 of 232 (62%)** | **121 (52%)** |
 
+![Bar charts of matches called right](../../screenshots/accuracy.jpg)
+
 Each test trained only on matches played before that tournament. [Full results and limits](../testing/ACCURACY.md).
+
+Two more checks followed. The percentages hold up: across 8,808 matches, when the model said about 75%, it happened 74% of the time. And on the 2026 World Cup it came close to the bookmakers, with 70 matches right against 72.
 
 ## 5. Decisions and trade-offs
 
@@ -61,10 +65,10 @@ Each test trained only on matches played before that tournament. [Full results a
 ## 7. What's not known
 
 - Whether people find the odds or explanations useful. Nobody outside the project has tested it.
-- Whether the improvement will hold at the next World Cup. The tests are replays, not predictions published in advance.
+- Whether the improvement will hold at the next World Cup. The World Cup tests are replays. Predictions published in advance start in March 2027.
 
 ## 8. What could come next
 
-- Publish predictions before matches are played, and keep score in public.
+- See how the published predictions do from March 2027.
 - Ask five people to use the demo, and watch where they get stuck.
 - Add squad information, such as injuries, and test whether it helps.

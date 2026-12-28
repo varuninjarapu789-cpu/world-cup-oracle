@@ -16,12 +16,14 @@ const CUPS = [
   { year: "2026", starts: "2026-06-11", knockoutsFrom: "2026-06-28" },
 ];
 
-const shootoutWinner = new Map(
-  read("shootouts.csv").trim().split("\n").slice(1).map((l): [string, string] => {
-    const [date, home, away, winner] = l.split(",");
-    return [`${date}|${home}|${away}`, winner];
-  }),
-);
+export const shootoutWinners = () =>
+  new Map(
+    read("shootouts.csv").trim().split("\n").slice(1).map((l): [string, string] => {
+      const [date, home, away, winner] = l.split(",");
+      return [`${date}|${home}|${away}`, winner];
+    }),
+  );
+const shootoutWinner = shootoutWinners();
 
 /** Per method: matches called right, and the total Brier score (squared error; lower is better). */
 type Score = { right: number; brier: number };

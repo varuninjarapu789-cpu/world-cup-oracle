@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.6: Track record (December 2026)
+
+- **Predictions before kick-off.** Odds for 24 Nations League matches in March 2027, locked before each match and scored automatically.
+- **Trust chart.** Checks whether the percentages come true, on 8,808 matches.
+- **Bookmaker comparison** for the 2026 World Cup: 70 right against 72.
+- **Charts and diagrams.** All of this is in a new Track record section of the app, with bar charts, a step-by-step diagram and a chart of what matters most to the model.
+- Seven more automated tests, 18 in total.
+
 ## v0.5: Easier to read (December 2026)
 
 - **Opens on Machine learning,** the more accurate model. Rules is one click away.

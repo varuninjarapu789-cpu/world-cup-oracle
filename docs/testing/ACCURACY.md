@@ -4,6 +4,8 @@ Run it yourself with `npm run backtest`. The code is in [`scripts/backtest.ts`](
 
 ## Results
 
+![Bar charts of matches called right, against the rules and against bookmakers](../../screenshots/accuracy.jpg)
+
 Matches called right, with the error in brackets. Lower error is better.
 
 | World Cup | Stage | Machine learning | Rules | Simple rule | Even odds |
@@ -33,6 +35,49 @@ Matches called right, with the error in brackets. Lower error is better.
 - Where only one of the two models was right, machine learning was right 36 times and the rules 14 times. A gap that size is unlikely to be luck alone.
 - The rules beat the simple rule in 2026 but lost to it in 2018 and 2022. In those two years, their knockout odds were slightly worse than a coin flip.
 - The 2022 group stage was hard for every method.
+
+## Do the percentages come true?
+
+The model was trained on matches before 2018, then tested on all 8,808 matches from 2018 to November 2026. Each match gives three percentages: win, draw and loss.
+
+| The model said | It happened | Predictions |
+|---|---|---|
+| 5.6% | 5.3% | 3,445 |
+| 15.3% | 14.9% | 4,864 |
+| 25.5% | 26.5% | 6,978 |
+| 33.2% | 32.6% | 3,406 |
+| 45.0% | 46.5% | 1,813 |
+| 54.9% | 53.8% | 1,623 |
+| 64.9% | 62.4% | 1,480 |
+| 74.8% | 74.0% | 1,324 |
+| 84.8% | 85.0% | 1,043 |
+| 93.5% | 96.0% | 448 |
+
+The largest gap is 2.5 points.
+
+## Against the bookmakers
+
+All 104 matches of the 2026 World Cup, with the error in brackets. Lower is better.
+
+| Stage | This model | Bookmakers |
+|---|---|---|
+| Group (72) | 44 (0.534) | **48 (0.486)** |
+| Knockout (32) | **26 (0.265)** | 24 (0.314) |
+| **All (104)** | 70 (0.452) | **72 (0.433)** |
+
+Bookmakers were better overall, though the gap is small enough that 104 matches can't settle it. The model's knockout lead could be luck.
+
+**Odds:** collected by the [WC2026-Agents](https://github.com/graphuofm/FIFA2026LLM) research project, with a source link for each match in [`bookmaker-odds-2026.csv`](../../data/bookmaker-odds-2026.csv). They come from several bookmakers and prediction markets, and at least 28 are opening odds, set days before the match. Final odds are usually sharper, so this comparison may flatter the model. The bookmaker's margin is removed, and knockouts are judged by who went through, for both sides.
+
+## Predictions before kick-off
+
+[`predictions.csv`](../../data/predictions.csv) holds odds for upcoming matches, listed in [`fixtures.csv`](../../data/fixtures.csv).
+
+- Odds update each night until the day before the match. From match day they never change.
+- A match that has no prediction by then is left out, not added late.
+- Scores are filled in automatically. Extra time counts and penalty shootouts don't, as in the training data.
+- Fixtures are added by hand. The first are the 24 UEFA Nations League knockout matches from March 25 to 30, 2027.
+- GitHub keeps the full [history of the file](https://github.com/varuninjarapu789-cpu/world-cup-oracle/commits/main/data/predictions.csv).
 
 ## Limits of this test
 
