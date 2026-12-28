@@ -4,7 +4,7 @@
 
 # World Cup Oracle
 
-### Pick two teams. See the odds. Change what matters.
+### Hand-written rules or machine learning. See which one calls it.
 
 A match predictor built on more than 50,000 international results, and tested against the real 2026 World Cup.
 
@@ -14,8 +14,8 @@ Free. No key, no sign-up, nothing saved.
 
 <a href="https://varuninjarapu789-cpu.github.io/world-cup-oracle/"><img src="screenshots/hero.jpg" width="860" alt="Spain against Argentina in the final, with odds and three sliders"></a>
 
-<a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.3-E5A96D?style=flat-square" alt="Version 0.3"></a>
-<a href="docs/testing/ACCURACY.md"><img src="https://img.shields.io/badge/2026_World_Cup-66%20of%20104%20right-34D399?style=flat-square" alt="66 of 104 matches of the 2026 World Cup called right"></a>
+<a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.4-E5A96D?style=flat-square" alt="Version 0.4"></a>
+<a href="docs/testing/ACCURACY.md"><img src="https://img.shields.io/badge/2026_World_Cup-70%20of%20104%20right-34D399?style=flat-square" alt="70 of 104 matches of the 2026 World Cup called right"></a>
 <a href="https://github.com/martj42/international_results"><img src="https://img.shields.io/badge/data-1872%20to%20today-8B909B?style=flat-square" alt="Match data from 1872 to today"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-8B909B?style=flat-square" alt="MIT license"></a>
 
@@ -33,21 +33,20 @@ Most match predictions give you a number and no way to question it. You can't se
 
 ## The solution
 
-World Cup Oracle shows the odds beside the history behind them, and lets you change the weighting:
+World Cup Oracle shows the odds beside the history behind them, and gives you two ways to predict:
 
-1. **History sets the starting point.** Past meetings count, with recent and competitive matches counting more.
-2. **Context adjusts it.** Knockout pressure, neutral ground and home advantage each move the odds.
-3. **You decide what matters.** Three sliders update the odds as you move them.
+1. **Rules.** Weights set by hand, using past meetings, recent form and match conditions. Three sliders let you change what matters.
+2. **Machine learning.** Weights learned from 26,049 matches since 2000. It shows the team ratings and form behind each prediction.
 
 ## Key features
 
 <table>
   <tr>
-    <td width="50%"><img src="screenshots/odds.jpg" alt="Odds bar showing Spain 58 percent and Argentina 42 percent, above a slider"></td>
+    <td width="50%"><img src="screenshots/odds.jpg" alt="A switch between Rules and Machine learning, above odds of Spain 58 percent and Argentina 42 percent"></td>
     <td width="50%"><img src="screenshots/history.jpg" alt="Latest meeting, average goals, clean sheets and biggest win"></td>
   </tr>
   <tr>
-    <td><b>Odds you can adjust.</b> Win, draw and loss in the group stage. In knockouts, who goes through.</td>
+    <td><b>Two ways to predict.</b> Switch between rules and machine learning. Win, draw and loss in the group stage. In knockouts, who goes through.</td>
     <td><b>The history behind them.</b> Latest meeting, goals, clean sheets, World Cup record and biggest win.</td>
   </tr>
   <tr>
@@ -68,21 +67,22 @@ Choose from 337 teams, six tournament stages and any venue in the data. It works
 
 I wanted to find out whether I could build a prediction model, and to learn by putting the ideas into practice. I built it with Claude.
 
-The result is a prediction model made of fixed rules, not machine learning: it doesn't train itself on the data. [Testing it against real World Cups](#how-accurate-is-it) shows where those rules hold up and where they don't.
+I started with rules written by hand. When I [tested them against real World Cups](#how-accurate-is-it), a simpler rule did just as well. So the next version learns from the data instead, and it did better in all three tournaments.
 
 ## How accurate is it?
 
-The backtest replays the last three World Cups with the default sliders. For each match, the model saw only results from earlier days.
+The backtest replays the last three World Cups. Each match is predicted using only results from earlier days, and the machine learning model is retrained for each tournament on matches played before it began.
 
-| World Cup | Called right | Simple rule | Error (lower is better) | Error with even odds |
-|---|---|---|---|---|
-| **2026** | **66 of 104 (63%)** | 60 of 104 (58%) | 0.507 | 0.615 |
-| 2022 | 30 of 64 (47%) | 32 of 64 (50%) | 0.617 | 0.625 |
-| 2018 | 25 of 64 (39%) | 31 of 64 (48%) | 0.624 | 0.625 |
+| World Cup | Machine learning | Rules | Simple rule |
+|---|---|---|---|
+| 2026 | **70 of 104 (67%)** | 66 (63%) | 60 (58%) |
+| 2022 | **36 of 64 (56%)** | 30 (47%) | 32 (50%) |
+| 2018 | **37 of 64 (58%)** | 25 (39%) | 31 (48%) |
+| **All three** | **143 of 232 (62%)** | 121 (52%) | 123 (53%) |
 
 The simple rule picks whichever team wins more of its competitive matches.
 
-**What this says:** 2026 went well, but the model lost to the simple rule in 2022 and 2018. One good tournament doesn't prove it's reliable. Before the 2026 final it gave Argentina 52%, and Spain won. Full results and method: [accuracy](docs/testing/ACCURACY.md).
+**What this says:** learning the weights beat setting them by hand. It's still wrong more than a third of the time, and football stays hard to predict: before the 2026 final it gave Spain 52%, close to a coin flip. Full results and method: [accuracy](docs/testing/ACCURACY.md).
 
 This is a portfolio project, not betting advice.
 
@@ -99,18 +99,19 @@ Open `http://localhost:3000`.
 
 | Command | What it does |
 |---|---|
-| `npm run backtest` | Replays the last three World Cups and prints the table above |
+| `npm run backtest` | Replays the last three World Cups and prints the results above |
+| `npm run train` | Retrains the machine learning model on the latest results |
 | `npm test` | Checks the odds, the data and the published accuracy numbers |
 | `npm run build` | Builds the site into `out`, ready for any static host |
 
 ## What it's built with
 
-[Next.js](https://nextjs.org), React, TypeScript and Tailwind CSS. The site is plain files, so there is no server to run and no AI in the predictions. Match data refreshes every night through GitHub Actions.
+[Next.js](https://nextjs.org), React, TypeScript and Tailwind CSS. The site is plain files, so there is no server to run. The machine learning model is a logistic regression, small enough to run in your browser. Match data refreshes every night through GitHub Actions.
 
 | Folder | What's inside |
 |---|---|
 | [`app`](app) | The page and its components |
-| [`lib`](lib) | The prediction model and data reader |
+| [`lib`](lib) | Both prediction models and the data reader |
 | [`data`](data) | Match results, goalscorers and shootouts |
 | [`config`](config) | Player details |
 | [`docs`](docs) | How it works, accuracy, limitations and design files |

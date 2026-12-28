@@ -5,9 +5,13 @@
    and the three parameter sliders. All state lives in the orchestrator; this
    component just reflects it and reports changes.
 ============================================================================= */
+import type { LearnedInputs } from "@/lib/learned";
+import { MODEL } from "@/lib/model";
 import type { Prediction } from "@/lib/oracle";
 
 export type Sliders = { historical: number; form: number; chaos: number }; // 0..100
+
+export type Method = "rules" | "learned";
 
 const PARAMETERS = [
   { key: "historical", label: "Historical Weight", caption: "Head-to-head vs. recent form" },
@@ -27,7 +31,13 @@ export function ControlMatrix({
   isBaseline,
   pending,
   knockout,
+  method,
+  onMethod,
+  learned,
 }: {
+  method: Method;
+  onMethod: (m: Method) => void;
+  learned: LearnedInputs;
   prediction: Prediction;
   codes: { a: string; b: string };
   sliders: Sliders;
@@ -49,8 +59,14 @@ export function ControlMatrix({
         <span className="font-mono text-[0.62rem] uppercase tracking-[0.2em] text-faint">MTX · 03</span>
       </div>
 
+      <MethodSwitch method={method} onMethod={onMethod} />
+
       <ProbabilityBar prediction={prediction} codes={codes} pending={pending} knockout={knockout} />
 
+      {method === "learned" ? (
+        <LearnedPanel learned={learned} codes={codes} />
+      ) : (
+        <>
       <div className="flex flex-col gap-7 border-t border-line pt-8">
         <div className="flex items-center justify-between text-[0.62rem] uppercase tracking-[0.22em] text-faint">
           <span>Model Parameters</span>
@@ -75,6 +91,74 @@ export function ControlMatrix({
           {isBaseline ? "Baseline" : "Reset"}
         </MatrixButton>
       </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+const METHODS = [
+  { key: "rules", label: "Rules", hint: "You set the weights" },
+  { key: "learned", label: "Machine learning", hint: "Learned from results" },
+] as const;
+
+function MethodSwitch({ method, onMethod }: { method: Method; onMethod: (m: Method) => void }) {
+  return (
+    <div role="group" aria-label="Prediction method" className="grid grid-cols-2 border border-line">
+      {METHODS.map((m) => {
+        const on = m.key === method;
+        return (
+          <button
+            key={m.key}
+            type="button"
+            aria-pressed={on}
+            onClick={() => onMethod(m.key)}
+            className={`flex flex-col gap-1 px-4 py-3 text-left transition-colors focus-visible:outline-2 focus-visible:outline-copper ${
+              on ? "bg-copper text-canvas" : "text-muted hover:text-ink"
+            }`}
+          >
+            <span className="text-[0.72rem] font-semibold uppercase tracking-[0.14em]">{m.label}</span>
+            <span className="text-[0.62rem]">{m.hint}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+const signed = (n: number) => `${n > 0 ? "+" : ""}${n.toFixed(1)}`;
+
+// What the learned model sees, in place of the sliders it doesn't use.
+function LearnedPanel({ learned, codes }: { learned: LearnedInputs; codes: { a: string; b: string } }) {
+  const rows = [
+    { label: "Team rating", hint: "From every result since 1872", values: learned.ratings.map((r) => String(Math.round(r))) },
+    { label: "Recent form", hint: "Average goal margin, last 10 matches", values: learned.margins.map(signed) },
+  ];
+  return (
+    <div className="flex flex-col gap-6 border-t border-line pt-8">
+      <div className="grid grid-cols-[1fr_4rem_4rem] items-baseline gap-y-6">
+        <span className="text-[0.62rem] uppercase tracking-[0.22em] text-muted">What it looks at</span>
+        <span className="text-right text-[0.7rem] text-copper">{codes.a}</span>
+        <span className="text-right text-[0.7rem] text-plum">{codes.b}</span>
+        {rows.map((r) => (
+          <div key={r.label} className="contents">
+            <div className="flex flex-col gap-1">
+              <span className="text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-ink">{r.label}</span>
+              <span className="text-[0.66rem] text-muted">{r.hint}</span>
+            </div>
+            {r.values.map((v, i) => (
+              <span key={i} className="text-right font-display text-lg font-bold tabular-nums text-ink">
+                {v}
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
+      <p className="text-[0.72rem] leading-relaxed text-muted">
+        It also uses past meetings and home advantage. The weights were learned from{" "}
+        {MODEL.matches.toLocaleString("en-US")} matches since 2000, so there are no sliders to set. In a replay of the
+        last three World Cups, this method called 143 of 232 matches right. The rules called 121.
+      </p>
     </div>
   );
 }

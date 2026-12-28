@@ -1,14 +1,17 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { buildFixture } from "../lib/fixture";
+import { buildDataset, buildFixture } from "../lib/fixture";
+import { addResult, features, newHistory, predictLearned } from "../lib/learned";
+import { MODEL } from "../lib/model";
 import { predict } from "../lib/oracle";
-import { getUniqueTeams, parseResults } from "../lib/results";
+import { getUniqueTeams } from "../lib/results";
 import { backtest } from "../scripts/backtest";
 
 const csv = readFileSync(new URL("../data/results.csv", import.meta.url), "utf8");
-const rows = parseResults(csv);
-const fx = (a: string, b: string) => buildFixture(csv, rows, a, b);
+const data = buildDataset(csv);
+const { rows } = data;
+const fx = (a: string, b: string) => buildFixture(data, a, b);
 const w = { historical: 0.65, form: 0.5, chaos: 0.2 };
 const sum = (p: { win: number; draw: number; loss: number }) => p.win + p.draw + p.loss;
 const near = (a: number, b: number) => assert.ok(Math.abs(a - b) < 1e-9, `${a} is not ${b}`);
@@ -63,6 +66,33 @@ test("the data reads correctly, including the 2026 final", () => {
 });
 
 test("the backtest still gives the published numbers", () => {
-  const got = backtest().map((c) => `${c.year}: ${c.all.correct}/${c.all.matches}`);
-  assert.deepEqual(got, ["2018: 25/64", "2022: 30/64", "2026: 66/104"]);
+  const got = backtest().map((c) => `${c.year}: rules ${c.all.rules.right}, learned ${c.all.learned.right} of ${c.all.matches}`);
+  assert.deepEqual(got, [
+    "2018: rules 25, learned 37 of 64",
+    "2022: rules 30, learned 36 of 64",
+    "2026: rules 66, learned 70 of 104",
+  ]);
+});
+
+test("learned model: odds add up, knockouts have no draw, and swapping teams swaps the odds", () => {
+  const p = predictLearned(MODEL, fx("Spain", "Japan").learned.neutral, false);
+  const q = predictLearned(MODEL, fx("Japan", "Spain").learned.neutral, false);
+  near(sum(p), 1);
+  assert.ok(Math.abs(p.win - q.loss) < 0.001);
+  const ko = predictLearned(MODEL, fx("Spain", "Japan").learned.neutral, true);
+  assert.equal(ko.draw, 0);
+  near(sum(ko), 1);
+});
+
+test("learned model: home advantage and a better team both raise the odds", () => {
+  const { learned } = fx("Mexico", "United States");
+  assert.ok(predictLearned(MODEL, learned.aHosts, false).win > predictLearned(MODEL, learned.neutral, false).win);
+  assert.ok(predictLearned(MODEL, fx("Spain", "San Marino").learned.neutral, false).win > 0.9);
+});
+
+test("learned model: with no history, two teams are even, and a win raises the winner's rating", () => {
+  const h = newHistory();
+  assert.deepEqual(features(h, "A", "B", 0).map(Math.abs), [0, 0, 0, 0, 0]);
+  addResult(h, { ...rows[0], home: "A", away: "B", homeScore: 2, awayScore: 0, neutral: true });
+  assert.ok(features(h, "A", "B", 0)[0] > 0);
 });
