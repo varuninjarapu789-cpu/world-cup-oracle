@@ -1,6 +1,41 @@
 # How the prediction works
 
-The model is a set of fixed rules in [`lib/oracle.ts`](../../lib/oracle.ts). It isn't machine learning: nothing is trained, and the same inputs always give the same odds within a calendar year.
+The app has two models. Switch between them above the odds.
+
+| | Rules | Machine learning |
+|---|---|---|
+| Weights | Set by hand | Learned from 26,049 matches |
+| You can adjust it | Yes, with three sliders | No |
+| World Cup matches called right | 121 of 232 | 143 of 232 |
+| Code | [`lib/oracle.ts`](../../lib/oracle.ts) | [`lib/learned.ts`](../../lib/learned.ts), trained by [`scripts/training.ts`](../../scripts/training.ts) |
+
+# Machine learning
+
+**1. Rate every team.** Each team starts at 1500 points. Going through every result since 1872, a win takes points from the loser. Beating a stronger team, winning by more and winning a bigger match all move more points. This is the published [World Football Elo](https://www.eloratings.net/about) method.
+
+**2. Describe each match** using only what was known before that day:
+
+| Input | Meaning |
+|---|---|
+| Rating | The gap between the two teams' ratings |
+| Home | Whether one team is at home |
+| Form | The gap in average goal margin over the last 10 matches |
+| Head-to-head | Average goal margin in past meetings, pulled toward zero when there are few |
+| Rating gap | How uneven the match is, which affects the chance of a draw |
+
+**3. Learn the weights.** A logistic regression finds the weights that best explain what happened in matches since 2000. The rating matters most, followed by home advantage. Recent form adds little once the rating is known.
+
+**4. Knockouts.** The draw's share goes to each team in proportion to its chance of winning.
+
+**Choices made along the way**
+
+- Training from 2000 was chosen using competitive matches from 2010 to 2017. World Cup matches weren't used to choose it.
+- A more complex method, boosted trees, was tried on the same inputs. It didn't do better overall, so the simpler model stayed.
+- Ratings update every night with the data. The weights change only when someone runs `npm run train`.
+
+# Rules
+
+Nothing here is trained. The same inputs always give the same odds within a calendar year.
 
 ```mermaid
 flowchart LR

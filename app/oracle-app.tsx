@@ -14,11 +14,13 @@ import {
   type LatestMeeting,
   type TeamForm,
 } from "@/lib/oracle";
+import { predictLearned, type LearnedInputs } from "@/lib/learned";
+import { MODEL } from "@/lib/model";
 import { loadFixture } from "@/lib/fixture";
 import { TeamSelect } from "./team-select";
 import { StageSelect } from "./stage-select";
 import { VenueSelect } from "./venue-select";
-import { ControlMatrix, type Sliders } from "./control-matrix";
+import { ControlMatrix, type Method, type Sliders } from "./control-matrix";
 import { VisualIntelligence } from "./visual-intelligence";
 import { getKit, TeamJersey, FlagStripe, KitGlow } from "./team-kits";
 import { ImpactVault } from "./impact-vault";
@@ -56,6 +58,7 @@ export function OracleApp({
   initialAnalysis,
   initialLatestMeeting,
   initialBattlegrounds,
+  initialLearned,
 }: {
   teams: string[];
   venues: string[];
@@ -63,6 +66,7 @@ export function OracleApp({
   initialAnalysis: FixtureAnalysis;
   initialLatestMeeting: LatestMeeting | null;
   initialBattlegrounds: string[];
+  initialLearned: LearnedInputs;
 }) {
   const [teamA, setTeamA] = useState(initialTeams.a);
   const [teamB, setTeamB] = useState(initialTeams.b);
@@ -70,6 +74,8 @@ export function OracleApp({
   const [analysis, setAnalysis] = useState(initialAnalysis);
   const [latestMeeting, setLatestMeeting] = useState(initialLatestMeeting);
   const [battlegrounds, setBattlegrounds] = useState(initialBattlegrounds);
+  const [learned, setLearned] = useState(initialLearned);
+  const [method, setMethod] = useState<Method>("rules");
   const [sliders, setSliders] = useState<Sliders>(DEFAULT_SLIDERS);
   const [defaults, setDefaults] = useState<Sliders>(DEFAULT_SLIDERS);
   const [stage, setStage] = useState<string>(DEFAULT_STAGE.label);
@@ -83,13 +89,15 @@ export function OracleApp({
 
   const prediction = useMemo(
     () =>
-      predict(
-        analysis,
-        { historical: sliders.historical / 100, form: sliders.form / 100, chaos: sliders.chaos / 100 },
-        neutral,
-        knockout,
-      ),
-    [analysis, sliders, neutral, knockout],
+      method === "learned"
+        ? predictLearned(MODEL, neutral ? learned.neutral : learned.aHosts, knockout)
+        : predict(
+            analysis,
+            { historical: sliders.historical / 100, form: sliders.form / 100, chaos: sliders.chaos / 100 },
+            neutral,
+            knockout,
+          ),
+    [method, learned, analysis, sliders, neutral, knockout],
   );
 
   // Selecting a stage auto-fills the date with its projected tournament slot.
@@ -113,6 +121,7 @@ export function OracleApp({
       setAnalysis(res.analysis);
       setLatestMeeting(res.latestMeeting);
       setBattlegrounds(res.battlegrounds);
+      setLearned(res.learned);
     } catch {
       if (id !== latestPick.current) return;
       // Never show one pair's numbers under another pair's names.
@@ -197,7 +206,7 @@ export function OracleApp({
         )}
 
         <div className="flex flex-col gap-6">
-          <NeutralToggle neutral={neutral} onToggle={() => setNeutral((n) => !n)} host={teamA} />
+          <NeutralToggle neutral={neutral} onToggle={() => setNeutral((n) => !n)} host={teamA} learned={method === "learned"} />
 
           <LatestMeetingCard meeting={latestMeeting} pending={pending} />
 
@@ -224,6 +233,9 @@ export function OracleApp({
         prediction={prediction}
         codes={{ a: code(teamA), b: code(teamB) }}
         knockout={knockout}
+        method={method}
+        onMethod={setMethod}
+        learned={learned}
         sliders={sliders}
         onSlider={(key, value) => setSliders((s) => ({ ...s, [key]: value }))}
         onReset={() => setSliders(defaults)}
@@ -234,7 +246,7 @@ export function OracleApp({
     </section>
 
     <VisualIntelligence
-      chaos={sliders.chaos}
+      chaos={method === "learned" ? 0 : sliders.chaos}
       dots={analysis.meetingDots}
       knockout={knockout}
       prediction={prediction}
@@ -424,8 +436,10 @@ function NeutralToggle({
   neutral,
   onToggle,
   host,
+  learned,
 }: {
   neutral: boolean;
+  learned: boolean;
   onToggle: () => void;
   host: string;
 }) {
@@ -454,7 +468,7 @@ function NeutralToggle({
         </span>
       </button>
       <span className="text-[0.58rem] uppercase tracking-[0.18em] text-faint">
-        {neutral ? "Neutral venue" : `${host} home · +12 pt edge`}
+        {neutral ? "Neutral venue" : learned ? `${host} at home` : `${host} home · +12 pt edge`}
       </span>
     </div>
   );

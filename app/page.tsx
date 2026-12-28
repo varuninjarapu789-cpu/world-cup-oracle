@@ -5,8 +5,8 @@
 ============================================================================= */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { buildFixture } from "@/lib/fixture";
-import { getUniqueTeams, getVenues, parseResults } from "@/lib/results";
+import { buildDataset, buildFixture } from "@/lib/fixture";
+import { getUniqueTeams, getVenues } from "@/lib/results";
 import { OracleApp } from "./oracle-app";
 
 const INITIAL = { a: "Brazil", b: "Morocco" };
@@ -15,7 +15,7 @@ export default function Home() {
   const csv = readFileSync(join(process.cwd(), "data", "results.csv"), "utf8");
   const teams = getUniqueTeams(csv);
   const venues = getVenues(csv);
-  const initial = buildFixture(csv, parseResults(csv), INITIAL.a, INITIAL.b);
+  const initial = buildFixture(buildDataset(csv), INITIAL.a, INITIAL.b);
 
   return (
     <main className="relative isolate flex min-h-dvh flex-1 flex-col bg-canvas text-ink">
@@ -29,6 +29,7 @@ export default function Home() {
         initialAnalysis={initial.analysis}
         initialLatestMeeting={initial.latestMeeting}
         initialBattlegrounds={initial.battlegrounds}
+        initialLearned={initial.learned}
       />
       <Footer />
     </main>
@@ -50,7 +51,7 @@ function Masthead() {
           <span aria-hidden className="hidden h-3 w-px bg-line sm:block" />
           <span className="flex items-center gap-2 text-muted">
             <span aria-hidden className="live-dot block size-1.5 rounded-full bg-copper" />
-            <span className="hidden sm:inline">Live Model · </span>v0.3
+            <span className="hidden sm:inline">Live Model · </span>v0.4
           </span>
         </div>
       </div>

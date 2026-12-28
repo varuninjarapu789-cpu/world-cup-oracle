@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.4: Machine learning (December 2026)
+
+- **New model that learns from the data.** Switch between Rules and Machine learning above the odds.
+- **It beat the rules in all three World Cups tested:** 143 of 232 matches called right, against 121.
+- The app shows each team's rating and recent form behind the learned prediction.
+- `npm run train` retrains it, and `npm run backtest` compares both models.
+- Three more automated tests, 11 in total.
+
 ## v0.3: Live demo and an accuracy check (December 2026)
 
 - **Live demo.** The app now runs entirely in the browser, so it can be hosted for free on GitHub Pages.
