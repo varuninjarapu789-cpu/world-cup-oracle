@@ -64,6 +64,12 @@ Choose from 337 teams, six tournament stages and any venue in the data. It works
 
 <p align="center"><img src="screenshots/phone.jpg" width="760" alt="The matchup, history and odds on a phone"></p>
 
+## Why I built it
+
+I wanted to find out whether I could build a prediction model, and to learn by putting the ideas into practice. I built it with Claude.
+
+The result is a prediction model made of fixed rules, not machine learning: it doesn't train itself on the data. [Testing it against real World Cups](#how-accurate-is-it) shows where those rules hold up and where they don't.
+
 ## How accurate is it?
 
 The backtest replays the last three World Cups with the default sliders. For each match, the model saw only results from earlier days.
@@ -112,13 +118,13 @@ Open `http://localhost:3000`.
 
 ## About the creator
 
-**Varun Injarapu** is a project manager in Boston moving toward product management. See also [Travel OS](https://github.com/varuninjarapu789-cpu/Travel-os), a trip planner where AI drafts and you approve.
+**Varun Injarapu** is a project manager in Boston moving toward product management. Connect on [LinkedIn](https://www.linkedin.com/in/varun-injarapu/) or visit [varuninjarapu.com](https://varuninjarapu.com/). See also [Travel OS](https://github.com/varuninjarapu789-cpu/Travel-os), a trip planner where AI drafts and you approve.
 
 Feedback is welcome through [issues](https://github.com/varuninjarapu789-cpu/world-cup-oracle/issues).
 
 ## Credits and license
 
-Match data: [International football results](https://github.com/martj42/international_results) by Mart Jürisoo (CC0). Fonts: Archivo and Geist Mono (SIL Open Font License). Version 0.3 was made with Claude.
+Match data: [International football results](https://github.com/martj42/international_results) by Mart Jürisoo (CC0). Fonts: Archivo and Geist Mono (SIL Open Font License). Built with Claude.
 
 An independent project, not affiliated with FIFA.
 
