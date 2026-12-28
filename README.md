@@ -14,7 +14,7 @@ Free. No key, no sign-up, nothing saved.
 
 <a href="https://varuninjarapu789-cpu.github.io/world-cup-oracle/"><img src="screenshots/hero.jpg" width="860" alt="Spain against Argentina in the final, with odds from the machine learning model, team ratings and recent form"></a>
 
-<a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.5-E5A96D?style=flat-square" alt="Version 0.5"></a>
+<a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.6-E5A96D?style=flat-square" alt="Version 0.6"></a>
 <a href="docs/testing/ACCURACY.md"><img src="https://img.shields.io/badge/2026_World_Cup-70%20of%20104%20right-34D399?style=flat-square" alt="70 of 104 matches of the 2026 World Cup called right"></a>
 <a href="https://github.com/martj42/international_results"><img src="https://img.shields.io/badge/data-1872%20to%20today-8B909B?style=flat-square" alt="Match data from 1872 to today"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-8B909B?style=flat-square" alt="MIT license"></a>
@@ -37,6 +37,8 @@ World Cup Oracle shows the odds beside the history behind them, and gives you tw
 
 1. **Machine learning.** Weights learned from 26,049 matches since 2000. It shows the team ratings and form behind each prediction.
 2. **Rules.** Weights set by hand, using past meetings, recent form and match conditions. Three sliders let you change what matters.
+
+<img src="screenshots/how-it-works.jpg" alt="Five steps: every result, rate each team, compare the two, apply what it learned, odds">
 
 ## Key features
 
@@ -73,6 +75,11 @@ I started with rules written by hand. When I [tested them against real World Cup
 
 The backtest replays the last three World Cups. Each match is predicted using only results from earlier days, and the machine learning model is retrained for each tournament on matches played before it began.
 
+<img src="screenshots/accuracy.jpg" alt="Bar charts. Machine learning called 70 of 104 matches right in 2026, 36 of 64 in 2022 and 37 of 64 in 2018, ahead of the rules each time. Bookmakers called 72 of 104 in 2026.">
+
+<details>
+<summary>The same numbers as a table</summary>
+
 | World Cup | Machine learning | Rules | Simple rule |
 |---|---|---|---|
 | 2026 | **70 of 104 (67%)** | 66 (63%) | 60 (58%) |
@@ -80,9 +87,21 @@ The backtest replays the last three World Cups. Each match is predicted using on
 | 2018 | **37 of 64 (58%)** | 25 (39%) | 31 (48%) |
 | **All three** | **143 of 232 (62%)** | 121 (52%) | 123 (53%) |
 
+</details>
+
 The simple rule picks whichever team wins more of its competitive matches.
 
 **What this says:** learning the weights beat setting them by hand. It's still wrong more than a third of the time, and football stays hard to predict: before the 2026 final it gave Spain 52%, close to a coin flip. Full results and method: [accuracy](docs/testing/ACCURACY.md).
+
+**Can you trust the percentages?** Across 8,808 matches since 2018, when the model said about 75%, it happened 74% of the time.
+
+**How close is it to the bookmakers?** On the 2026 World Cup, it called 70 of 104 right and bookmakers called 72. Their error was lower too, 0.433 against 0.452. They also know about injuries and team news, which this model doesn't.
+
+<img src="screenshots/trust.jpg" alt="Left: predicted percentages plotted against what happened, close to a straight line. Right: team rating has 71 percent of the influence, home advantage 17, past meetings 10 and recent form 3.">
+
+**Predictions before kick-off.** Everything above is a replay of past matches. The model now also [publishes its odds before matches are played](data/predictions.csv), starting with 24 Nations League matches in March 2027. They lock the day before each match and are scored automatically.
+
+<img src="screenshots/predictions.jpg" alt="A timeline from published to scored, above bars showing the odds for upcoming matches such as Belgium against Germany and Spain against France">
 
 This is a portfolio project, not betting advice.
 
@@ -101,6 +120,8 @@ Open `http://localhost:3000`.
 |---|---|
 | `npm run backtest` | Replays the last three World Cups and prints the results above |
 | `npm run train` | Retrains the machine learning model on the latest results |
+| `npm run track-record` | Rechecks the percentages and the bookmaker comparison |
+| `npm run forecast` | Updates the published predictions |
 | `npm test` | Checks the odds, the data and the published accuracy numbers |
 | `npm run build` | Builds the site into `out`, ready for any static host |
 
@@ -112,7 +133,7 @@ Open `http://localhost:3000`.
 |---|---|
 | [`app`](app) | The page and its components |
 | [`lib`](lib) | Both prediction models and the data reader |
-| [`data`](data) | Match results, goalscorers and shootouts |
+| [`data`](data) | Match results, upcoming fixtures, published predictions and bookmaker odds |
 | [`config`](config) | Player details |
 | [`docs`](docs) | Case study, how it works, accuracy, limitations and design files |
 | [`tests`](tests), [`scripts`](scripts) | Automated checks, the backtest and data scripts |
@@ -125,7 +146,7 @@ Feedback is welcome through [issues](https://github.com/varuninjarapu789-cpu/wor
 
 ## Credits and license
 
-Match data: [International football results](https://github.com/martj42/international_results) by Mart Jürisoo (CC0). Fonts: Archivo and Geist Mono (SIL Open Font License). Built with Claude.
+Match data: [International football results](https://github.com/martj42/international_results) by Mart Jürisoo (CC0). Bookmaker odds: [WC2026-Agents](https://github.com/graphuofm/FIFA2026LLM) by Jiacheng Ding and Cong Guo (CC BY 4.0), with team names, dates and home sides matched to this project's data. Fixtures: UEFA. Fonts: Archivo and Geist Mono (SIL Open Font License). Built with Claude.
 
 An independent project, not affiliated with FIFA.
 

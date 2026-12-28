@@ -1,0 +1,25 @@
+date,home_team,away_team,competition,neutral
+2027-03-25,Belgium,Germany,Nations League quarter-final,FALSE
+2027-03-25,Spain,France,Nations League quarter-final,FALSE
+2027-03-25,Bosnia and Herzegovina,Denmark,Nations League A/B play-off,FALSE
+2027-03-25,Hungary,Serbia,Nations League A/B play-off,FALSE
+2027-03-25,Cyprus,North Macedonia,Nations League B/C play-off,FALSE
+2027-03-25,Belarus,Israel,Nations League B/C play-off,TRUE
+2027-03-27,Norway,England,Nations League quarter-final,FALSE
+2027-03-27,Netherlands,Portugal,Nations League quarter-final,FALSE
+2027-03-27,Republic of Ireland,Croatia,Nations League A/B play-off,FALSE
+2027-03-27,Slovenia,Wales,Nations League A/B play-off,FALSE
+2027-03-27,Faroe Islands,Georgia,Nations League B/C play-off,FALSE
+2027-03-27,Estonia,Romania,Nations League B/C play-off,FALSE
+2027-03-28,France,Spain,Nations League quarter-final,FALSE
+2027-03-28,Germany,Belgium,Nations League quarter-final,FALSE
+2027-03-28,Serbia,Hungary,Nations League A/B play-off,FALSE
+2027-03-28,Denmark,Bosnia and Herzegovina,Nations League A/B play-off,FALSE
+2027-03-28,North Macedonia,Cyprus,Nations League B/C play-off,FALSE
+2027-03-28,Israel,Belarus,Nations League B/C play-off,TRUE
+2027-03-30,England,Norway,Nations League quarter-final,FALSE
+2027-03-30,Portugal,Netherlands,Nations League quarter-final,FALSE
+2027-03-30,Croatia,Republic of Ireland,Nations League A/B play-off,FALSE
+2027-03-30,Wales,Slovenia,Nations League A/B play-off,FALSE
+2027-03-30,Georgia,Faroe Islands,Nations League B/C play-off,FALSE
+2027-03-30,Romania,Estonia,Nations League B/C play-off,FALSE

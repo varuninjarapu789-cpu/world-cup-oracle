@@ -11,6 +11,8 @@ The app has two models. Switch between them above the odds.
 
 # Machine learning
 
+![Five steps: every result, rate each team, compare the two, apply what it learned, odds](../../screenshots/how-it-works.jpg)
+
 **1. Rate every team.** Each team starts at 1500 points. Going through every result since 1872, a win takes points from the loser. Beating a stronger team, winning by more and winning a bigger match all move more points. This is the published [World Football Elo](https://www.eloratings.net/about) method.
 
 **2. Describe each match** using only what was known before that day:
@@ -23,7 +25,9 @@ The app has two models. Switch between them above the odds.
 | Head-to-head | Average goal margin in past meetings, pulled toward zero when there are few |
 | Rating gap | How uneven the match is, which affects the chance of a draw |
 
-**3. Learn the weights.** A logistic regression finds the weights that best explain what happened in matches since 2000. The rating matters most, followed by home advantage. Recent form adds little once the rating is known.
+**3. Learn the weights.** A logistic regression finds the weights that best explain what happened in matches since 2000. The rating matters most, followed by home advantage. Recent form adds little once the rating is known. The typical share of influence is 71% for rating, 17% for home advantage, 10% for past meetings and 3% for form.
+
+![Trust chart and influence of each input](../../screenshots/trust.jpg)
 
 **4. Knockouts.** The draw's share goes to each team in proportion to its chance of winning.
 

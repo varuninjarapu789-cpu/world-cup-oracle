@@ -7,12 +7,15 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { buildDataset, buildFixture } from "@/lib/fixture";
 import { getUniqueTeams, getVenues } from "@/lib/results";
+import { parsePublished } from "@/lib/predictions";
 import { OracleApp } from "./oracle-app";
+import { TrackRecord } from "./track-record";
 
 const INITIAL = { a: "Brazil", b: "Morocco" };
 
 export default function Home() {
   const csv = readFileSync(join(process.cwd(), "data", "results.csv"), "utf8");
+  const published = parsePublished(readFileSync(join(process.cwd(), "data", "predictions.csv"), "utf8"));
   const teams = getUniqueTeams(csv);
   const venues = getVenues(csv);
   const initial = buildFixture(buildDataset(csv), INITIAL.a, INITIAL.b);
@@ -31,6 +34,7 @@ export default function Home() {
         initialBattlegrounds={initial.battlegrounds}
         initialLearned={initial.learned}
       />
+      <TrackRecord published={published} />
       <Footer />
     </main>
   );
@@ -47,11 +51,13 @@ function Masthead() {
           </h1>
         </div>
         <div className="flex shrink-0 items-center gap-5 text-[0.75rem] uppercase tracking-[0.1em] text-faint">
-          <span className="hidden sm:inline">Simulation Engine</span>
+          <a href="#track-record" className="underline decoration-line underline-offset-4 hover:text-ink">
+            Track record
+          </a>
           <span aria-hidden className="hidden h-3 w-px bg-line sm:block" />
           <span className="flex items-center gap-2 text-muted">
             <span aria-hidden className="live-dot block size-1.5 rounded-full bg-copper" />
-            <span className="hidden sm:inline">Live Model · </span>v0.5
+            <span className="hidden sm:inline">Live Model · </span>v0.6
           </span>
         </div>
       </div>
