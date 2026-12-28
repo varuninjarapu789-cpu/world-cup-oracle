@@ -19,5 +19,5 @@
 ## Not tested yet
 
 - Safari, Firefox and real phones. Phone and tablet sizes were checked in Chrome only.
-- Screen readers. Some small grey text is likely hard to read.
+- Screen readers. An automated accessibility scan passes, but nobody who uses a screen reader has tried it.
 - Usability with real people.

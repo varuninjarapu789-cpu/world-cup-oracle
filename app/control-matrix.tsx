@@ -53,10 +53,10 @@ export function ControlMatrix({
       <CornerTicks />
 
       <div className="flex items-center justify-between">
-        <h3 className="text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-ink">
+        <h3 className="text-[0.8rem] font-semibold uppercase tracking-[0.1em] text-ink">
           Simulation Control Matrix
         </h3>
-        <span className="font-mono text-[0.62rem] uppercase tracking-[0.2em] text-faint">MTX · 03</span>
+        <span className="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-faint">MTX · 03</span>
       </div>
 
       <MethodSwitch method={method} onMethod={onMethod} />
@@ -68,7 +68,7 @@ export function ControlMatrix({
       ) : (
         <>
       <div className="flex flex-col gap-7 border-t border-line pt-8">
-        <div className="flex items-center justify-between text-[0.62rem] uppercase tracking-[0.22em] text-faint">
+        <div className="flex items-center justify-between text-[0.75rem] uppercase tracking-[0.1em] text-faint">
           <span>Model Parameters</span>
           <span>Weighting</span>
         </div>
@@ -98,8 +98,8 @@ export function ControlMatrix({
 }
 
 const METHODS = [
-  { key: "rules", label: "Rules", hint: "You set the weights" },
   { key: "learned", label: "Machine learning", hint: "Learned from results" },
+  { key: "rules", label: "Rules", hint: "You set the weights" },
 ] as const;
 
 function MethodSwitch({ method, onMethod }: { method: Method; onMethod: (m: Method) => void }) {
@@ -117,8 +117,8 @@ function MethodSwitch({ method, onMethod }: { method: Method; onMethod: (m: Meth
               on ? "bg-copper text-canvas" : "text-muted hover:text-ink"
             }`}
           >
-            <span className="text-[0.72rem] font-semibold uppercase tracking-[0.14em]">{m.label}</span>
-            <span className="text-[0.62rem]">{m.hint}</span>
+            <span className="text-[0.8rem] font-semibold uppercase tracking-[0.08em]">{m.label}</span>
+            <span className="text-[0.75rem]">{m.hint}</span>
           </button>
         );
       })}
@@ -137,14 +137,14 @@ function LearnedPanel({ learned, codes }: { learned: LearnedInputs; codes: { a: 
   return (
     <div className="flex flex-col gap-6 border-t border-line pt-8">
       <div className="grid grid-cols-[1fr_4rem_4rem] items-baseline gap-y-6">
-        <span className="text-[0.62rem] uppercase tracking-[0.22em] text-muted">What it looks at</span>
-        <span className="text-right text-[0.7rem] text-copper">{codes.a}</span>
-        <span className="text-right text-[0.7rem] text-plum">{codes.b}</span>
+        <span className="text-[0.75rem] uppercase tracking-[0.1em] text-muted">What it looks at</span>
+        <span className="text-right text-[0.8rem] text-copper">{codes.a}</span>
+        <span className="text-right text-[0.8rem] text-plum">{codes.b}</span>
         {rows.map((r) => (
           <div key={r.label} className="contents">
             <div className="flex flex-col gap-1">
-              <span className="text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-ink">{r.label}</span>
-              <span className="text-[0.66rem] text-muted">{r.hint}</span>
+              <span className="text-[0.78rem] font-semibold uppercase tracking-[0.08em] text-ink">{r.label}</span>
+              <span className="text-[0.75rem] text-muted">{r.hint}</span>
             </div>
             {r.values.map((v, i) => (
               <span key={i} className="text-right font-display text-lg font-bold tabular-nums text-ink">
@@ -154,7 +154,7 @@ function LearnedPanel({ learned, codes }: { learned: LearnedInputs; codes: { a: 
           </div>
         ))}
       </div>
-      <p className="text-[0.72rem] leading-relaxed text-muted">
+      <p className="text-[0.8rem] leading-relaxed text-muted">
         It also uses past meetings and home advantage. The weights were learned from{" "}
         {MODEL.matches.toLocaleString("en-US")} matches since 2000, so there are no sliders to set. In a replay of the
         last three World Cups, this method called 143 of 232 matches right. The rules called 121.
@@ -201,7 +201,7 @@ function ProbabilityBar({
 
   return (
     <div className={`flex flex-col gap-4 transition-opacity duration-200 ${pending ? "opacity-50" : ""}`}>
-      <div className="flex items-baseline justify-between text-[0.62rem] uppercase tracking-[0.22em] text-faint">
+      <div className="flex items-baseline justify-between text-[0.75rem] uppercase tracking-[0.1em] text-faint">
         <span>{knockout ? "Advancement Probability" : "Win Probability"}</span>
         <span>{knockout ? "Definitive winner" : "Projected outcome"}</span>
       </div>
@@ -221,7 +221,7 @@ function ProbabilityBar({
             className={`relative ${s.bar} ${i > 0 ? "border-l border-canvas" : ""} transition-[width] duration-500 ease-out motion-reduce:transition-none`}
             style={{ width: `${s.value * 100}%` }}
           >
-            <span className="absolute left-2 top-1.5 font-mono text-[0.6rem] font-semibold uppercase tracking-[0.1em] text-canvas">
+            <span className="absolute left-2 top-1.5 font-mono text-[0.75rem] font-semibold uppercase tracking-[0.08em] text-canvas">
               {pct(s.value)}
             </span>
           </div>
@@ -233,7 +233,7 @@ function ProbabilityBar({
           <div key={s.label} className="flex flex-col gap-1.5 border-l border-line px-3 py-3 first:border-l-0">
             <div className="flex items-center gap-2">
               <span aria-hidden className={`block size-2 ${s.bar}`} />
-              <span className="truncate text-[0.62rem] uppercase tracking-[0.16em] text-muted">
+              <span className="truncate text-[0.75rem] uppercase tracking-[0.08em] text-muted">
                 {s.label} <span className="text-faint">/ {s.sub}</span>
               </span>
             </div>
@@ -261,13 +261,14 @@ function ControlSlider({
   return (
     <div className="flex flex-col gap-2.5">
       <div className="flex items-baseline justify-between gap-4">
-        <label className="text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-ink">{label}</label>
+        <label htmlFor={label} className="text-[0.78rem] font-semibold uppercase tracking-[0.08em] text-ink">{label}</label>
         <span className="font-display text-lg font-bold tabular-nums tracking-tight text-copper">
           {value}
-          <span className="ml-0.5 font-mono text-[0.6rem] font-normal text-faint">%</span>
+          <span className="ml-0.5 font-mono text-[0.75rem] font-normal text-faint">%</span>
         </span>
       </div>
       <input
+        id={label}
         type="range"
         min={0}
         max={100}
@@ -276,7 +277,7 @@ function ControlSlider({
         aria-label={label}
         className="fader"
       />
-      <div className="flex items-center justify-between text-[0.58rem] uppercase tracking-[0.18em] text-faint">
+      <div className="flex items-center justify-between text-[0.7rem] uppercase tracking-[0.08em] text-faint">
         <span>{caption}</span>
         <span aria-hidden className="font-mono">
           0 — 100
@@ -302,9 +303,9 @@ function MatrixButton({
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="group flex items-center justify-between border border-copper/70 px-4 py-4 text-left transition-colors duration-200 enabled:hover:bg-copper enabled:focus-visible:bg-copper disabled:cursor-not-allowed disabled:border-line disabled:opacity-50 focus-visible:outline-none"
+      className="group flex items-center justify-between border border-copper/70 px-4 py-4 text-left transition-colors duration-200 enabled:hover:bg-copper enabled:focus-visible:bg-copper disabled:cursor-not-allowed disabled:border-line disabled:opacity-80 focus-visible:outline-none"
     >
-      <span className="text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-copper transition-colors group-enabled:group-hover:text-canvas group-enabled:group-focus-visible:text-canvas group-disabled:text-faint">
+      <span className="text-[0.8rem] font-semibold uppercase tracking-[0.08em] text-copper transition-colors group-enabled:group-hover:text-canvas group-enabled:group-focus-visible:text-canvas group-disabled:text-faint">
         {children}
       </span>
       <span

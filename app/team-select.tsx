@@ -80,7 +80,7 @@ export function TeamSelect({
   return (
     <div ref={rootRef} className="relative">
       <div className="flex items-baseline gap-3">
-        <span className={`font-mono text-[0.7rem] tracking-[0.2em] ${accentText}`}>{index}</span>
+        <span className={`font-mono text-[0.8rem] tracking-[0.08em] ${accentText}`}>{index}</span>
         <button
           type="button"
           onClick={toggle}
@@ -88,7 +88,7 @@ export function TeamSelect({
           aria-expanded={open}
           className="group flex items-baseline gap-3 text-left"
         >
-          <h2 className="font-display text-[clamp(2.5rem,9vw,5.5rem)] font-extrabold uppercase leading-[0.92] tracking-[-0.04em] text-ink text-balance transition-colors group-hover:text-copper">
+          <h2 className="font-display text-[clamp(2.2rem,9vw,5.5rem)] font-extrabold uppercase leading-[0.92] tracking-[-0.04em] text-ink text-balance transition-colors group-hover:text-copper">
             {value}
           </h2>
           <span
@@ -112,11 +112,11 @@ export function TeamSelect({
             onKeyDown={onKeyDown}
             placeholder="SEARCH TEAMS…"
             aria-label="Search teams"
-            className="w-full border-b border-line bg-transparent px-4 py-3 font-mono text-sm uppercase tracking-[0.14em] text-ink placeholder:text-faint focus:outline-none"
+            className="w-full border-b border-line bg-transparent px-4 py-3 font-mono text-sm uppercase tracking-[0.08em] text-ink placeholder:text-faint focus:outline-none"
           />
           <ul role="listbox" className="max-h-72 overflow-auto py-1">
             {filtered.length === 0 ? (
-              <li className="px-4 py-3 font-mono text-xs uppercase tracking-[0.14em] text-faint">
+              <li className="px-4 py-3 font-mono text-xs uppercase tracking-[0.08em] text-faint">
                 No match
               </li>
             ) : (
@@ -129,7 +129,7 @@ export function TeamSelect({
                       type="button"
                       onClick={() => commit(team)}
                       onMouseEnter={() => setActive(i)}
-                      className={`flex w-full items-center justify-between px-4 py-2 text-left font-mono text-sm uppercase tracking-[0.1em] transition-colors ${
+                      className={`flex w-full items-center justify-between px-4 py-2 text-left font-mono text-sm uppercase tracking-[0.08em] transition-colors ${
                         isActive ? "bg-surface text-ink" : "text-muted"
                       }`}
                     >

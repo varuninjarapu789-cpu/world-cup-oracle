@@ -75,7 +75,7 @@ export function OracleApp({
   const [latestMeeting, setLatestMeeting] = useState(initialLatestMeeting);
   const [battlegrounds, setBattlegrounds] = useState(initialBattlegrounds);
   const [learned, setLearned] = useState(initialLearned);
-  const [method, setMethod] = useState<Method>("rules");
+  const [method, setMethod] = useState<Method>("learned");
   const [sliders, setSliders] = useState<Sliders>(DEFAULT_SLIDERS);
   const [defaults, setDefaults] = useState<Sliders>(DEFAULT_SLIDERS);
   const [stage, setStage] = useState<string>(DEFAULT_STAGE.label);
@@ -148,15 +148,15 @@ export function OracleApp({
     <section className="mx-auto grid w-full max-w-[1500px] flex-1 grid-cols-1 lg:grid-cols-[1.05fr_0.95fr]">
       {/* LEFT — matchup canvas */}
       <div className="flex flex-col justify-between gap-10 border-line/80 px-6 py-12 sm:px-10 lg:border-r lg:py-16">
-        <dl className="flex flex-wrap items-baseline gap-x-6 gap-y-2 text-[0.62rem] uppercase tracking-[0.22em] text-faint">
-          <dd className="text-copper">{FIXTURE.competition}</dd>
-          <dd>
+        <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2 text-[0.75rem] uppercase tracking-[0.1em] text-faint">
+          <div className="text-copper">{FIXTURE.competition}</div>
+          <div>
             <StageSelect value={stage} options={STAGE_LABELS} onChange={pickStage} />
-          </dd>
-          <dd className="ml-auto hidden sm:block">
+          </div>
+          <div className="ml-auto hidden sm:block">
             <InlineInput value={matchDate} onChange={setMatchDate} ariaLabel="Match date and kickoff time" />
-          </dd>
-        </dl>
+          </div>
+        </div>
 
         <div className={`-mt-2 transition-opacity duration-200 ${pending ? "opacity-60" : ""}`}>
           {/* Clash-aware kits: if both primaries match, the away side (B) flips to its secondary. */}
@@ -212,12 +212,12 @@ export function OracleApp({
 
           <MatchStats stats={analysis.stats} codeA={code(teamA)} codeB={code(teamB)} pending={pending} />
 
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-1 text-[0.62rem] uppercase tracking-[0.22em] text-faint">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-1 text-[0.75rem] uppercase tracking-[0.1em] text-faint">
             <span aria-hidden className="hidden h-px w-10 bg-line sm:block" />
             {neutral ? (
               <VenueSelect value={venue} options={venues} battlegrounds={battlegrounds} onChange={setVenue} />
             ) : (
-              <span aria-disabled className="cursor-not-allowed text-faint/70 select-none">
+              <span aria-disabled className="cursor-not-allowed text-faint select-none">
                 {teamA} (Home Ground)
               </span>
             )}
@@ -246,7 +246,7 @@ export function OracleApp({
     </section>
 
     <VisualIntelligence
-      chaos={method === "learned" ? 0 : sliders.chaos}
+      chaos={method === "learned" ? null : sliders.chaos}
       dots={analysis.meetingDots}
       knockout={knockout}
       prediction={prediction}
@@ -263,12 +263,12 @@ function FormMeta({ form }: { form: TeamForm }) {
   const tone: Record<"W" | "D" | "L", string> = { W: "bg-copper", D: "bg-faint", L: "bg-line" };
   const chronological = [...form.results].reverse();
   return (
-    <div className="mt-2 flex items-center gap-4 pl-9 text-[0.62rem] uppercase tracking-[0.2em] text-faint">
+    <div className="mt-2 flex items-center gap-4 pl-9 text-[0.75rem] uppercase tracking-[0.08em] text-faint">
       <span>
         Form <span className="text-muted">{Math.round(form.score * 100)}%</span>
       </span>
       <span aria-hidden className="h-3 w-px bg-line" />
-      <span className="flex items-center gap-1" aria-label={`Recent form ${chronological.join(" ")}`}>
+      <span role="img" className="flex items-center gap-1" aria-label={`Recent form ${chronological.join(" ")}`}>
         {chronological.length === 0 ? (
           <span className="text-faint">no data</span>
         ) : (
@@ -290,7 +290,7 @@ function InlineInput({
   onChange: (v: string) => void;
   ariaLabel: string;
 }) {
-  // Mono font: 1ch per glyph, plus the 0.22em letter-spacing after each one, so
+  // Mono font: 1ch per glyph, plus the 0.1em letter-spacing after each one, so
   // the field hugs its content without clipping the trailing characters.
   const n = Math.max(value.length, 6);
   return (
@@ -300,8 +300,8 @@ function InlineInput({
       onChange={(e) => onChange(e.target.value)}
       aria-label={ariaLabel}
       spellCheck={false}
-      style={{ width: `calc(${n}ch + ${n} * 0.22em + 0.75em)` }}
-      className="max-w-full border-b border-dashed border-transparent bg-transparent font-mono text-[0.62rem] uppercase tracking-[0.22em] text-muted outline-none transition-colors hover:border-line hover:text-ink focus:border-copper focus:text-copper"
+      style={{ width: `calc(${n}ch + ${n} * 0.1em + 0.75em)` }}
+      className="max-w-full border-b border-dashed border-transparent bg-transparent font-mono text-[0.75rem] uppercase tracking-[0.1em] text-muted outline-none transition-colors hover:border-line hover:text-ink focus:border-copper focus:text-copper"
     />
   );
 }
@@ -324,11 +324,11 @@ function LatestMeetingCard({
       <div
         className={`flex flex-col items-center gap-1.5 border border-line/80 px-4 py-7 text-center transition-opacity duration-200 ${pending ? "opacity-60" : ""}`}
       >
-        <span className="text-[0.56rem] uppercase tracking-[0.22em] text-faint">Latest Meeting</span>
+        <span className="text-[0.7rem] uppercase tracking-[0.1em] text-faint">Latest Meeting</span>
         <span className="font-display text-base font-bold uppercase tracking-tight text-muted">
           First Historic Meeting
         </span>
-        <span className="text-[0.56rem] uppercase tracking-[0.22em] text-faint">No Prior Data</span>
+        <span className="text-[0.7rem] uppercase tracking-[0.1em] text-faint">No Prior Data</span>
       </div>
     );
   }
@@ -341,7 +341,7 @@ function LatestMeetingCard({
 
   return (
     <div className={`border border-line/80 transition-opacity duration-200 ${pending ? "opacity-60" : ""}`}>
-      <div className="flex items-center justify-between gap-3 border-b border-line/80 px-4 py-2.5 text-[0.56rem] uppercase tracking-[0.2em]">
+      <div className="flex items-center justify-between gap-3 border-b border-line/80 px-4 py-2.5 text-[0.7rem] uppercase tracking-[0.08em]">
         <span className="shrink-0 text-faint">Latest Meeting</span>
         <span className="min-w-0 truncate text-copper">{meeting.tournament}</span>
       </div>
@@ -362,7 +362,7 @@ function LatestMeetingCard({
         </span>
       </div>
 
-      <div className="flex items-center justify-between gap-3 border-t border-line/80 px-4 py-2.5 text-[0.56rem] uppercase tracking-[0.18em] text-faint">
+      <div className="flex items-center justify-between gap-3 border-t border-line/80 px-4 py-2.5 text-[0.7rem] uppercase tracking-[0.08em] text-faint">
         <span className="shrink-0">{formatDate(meeting.date)}</span>
         <span className="min-w-0 truncate">{venue}</span>
       </div>
@@ -399,13 +399,13 @@ function MatchStats({
         />
       </div>
       <div className="flex items-baseline justify-between gap-4 border-t border-line/80 px-4 py-3">
-        <span className="shrink-0 text-[0.58rem] uppercase tracking-[0.2em] text-faint">Historic Blowout</span>
+        <span className="shrink-0 text-[0.7rem] uppercase tracking-[0.08em] text-faint">Historic Blowout</span>
         {blowout ? (
-          <span className="min-w-0 truncate font-mono text-[0.72rem] uppercase tracking-[0.08em] text-ink">
+          <span className="min-w-0 truncate font-mono text-[0.8rem] uppercase tracking-[0.08em] text-ink">
             {blowout.label} <span className="text-faint">· {blowout.year}</span>
           </span>
         ) : (
-          <span className="font-mono text-[0.72rem] uppercase tracking-[0.08em] text-faint">No prior meetings</span>
+          <span className="font-mono text-[0.8rem] uppercase tracking-[0.08em] text-faint">No prior meetings</span>
         )}
       </div>
     </div>
@@ -415,9 +415,9 @@ function MatchStats({
 function StatCell({ label, value, hint }: { label: string; value: string; hint: string }) {
   return (
     <div className="flex flex-col gap-1 border-l border-line/80 px-4 py-3 first:border-l-0">
-      <span className="text-[0.56rem] uppercase tracking-[0.18em] text-faint">{label}</span>
+      <span className="text-[0.7rem] uppercase tracking-[0.08em] text-faint">{label}</span>
       <span className="font-display text-lg font-bold tabular-nums tracking-tight text-ink">{value}</span>
-      <span className="text-[0.5rem] uppercase tracking-[0.16em] text-faint">{hint}</span>
+      <span className="text-[0.7rem] uppercase tracking-[0.08em] text-faint">{hint}</span>
     </div>
   );
 }
@@ -426,7 +426,7 @@ function Versus() {
   return (
     <div className="flex items-center gap-4 py-3 pl-9">
       <span aria-hidden className="h-px w-8 bg-copper/70" />
-      <span className="font-mono text-[0.7rem] uppercase tracking-[0.5em] text-copper">vs</span>
+      <span className="font-mono text-[0.8rem] uppercase tracking-[0.5em] text-copper">vs</span>
       <span aria-hidden className="h-px flex-1 bg-line" />
     </div>
   );
@@ -463,11 +463,11 @@ function NeutralToggle({
             }`}
           />
         </span>
-        <span className="text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-ink">
+        <span className="text-[0.8rem] font-semibold uppercase tracking-[0.08em] text-ink">
           Neutral Ground
         </span>
       </button>
-      <span className="text-[0.58rem] uppercase tracking-[0.18em] text-faint">
+      <span className="text-[0.7rem] uppercase tracking-[0.08em] text-faint">
         {neutral ? "Neutral venue" : learned ? `${host} at home` : `${host} home · +12 pt edge`}
       </span>
     </div>

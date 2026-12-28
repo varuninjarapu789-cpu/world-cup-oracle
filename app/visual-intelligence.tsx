@@ -25,7 +25,7 @@ export function VisualIntelligence({
   teamA,
   teamB,
 }: {
-  chaos: number; // 0..100
+  chaos: number | null; // 0..100, or null when the learned model is on
   dots: { diff: number; year: number }[];
   knockout: boolean;
   prediction: Prediction;
@@ -40,12 +40,18 @@ export function VisualIntelligence({
 
   return (
     <section className="mx-auto w-full max-w-[1500px] border-t border-line/80 px-6 py-10 sm:px-10">
-      <h3 className="mb-6 text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-ink">
+      <h3 className="mb-6 text-[0.8rem] font-semibold uppercase tracking-[0.1em] text-ink">
         Visual Intelligence
       </h3>
       <div className="grid grid-cols-1 gap-px overflow-hidden border border-line/80 bg-line/60 md:grid-cols-[1.4fr_1fr_1.4fr]">
-        <Card index={0} animate={animate} title="Chaos Ripple" sub={`${chaos}% variance`}>
-          <ChaosRipple chaos={chaos} reduce={!!reduce} />
+        <Card index={0} animate={animate} title="Chaos Ripple" sub={chaos === null ? "Rules only" : `${chaos}% variance`}>
+          {chaos === null ? (
+            <p className="text-[0.8rem] leading-relaxed text-muted">
+              This shows the Chaos slider at work. Switch to Rules to use it.
+            </p>
+          ) : (
+            <ChaosRipple chaos={chaos} reduce={!!reduce} />
+          )}
         </Card>
         <Card index={1} animate={animate} title="Rivalry Gravity Well" sub={`${dots.length} meetings`}>
           <GravityWell dots={dots} />
@@ -73,8 +79,8 @@ function Card({
 }) {
   const header = (
     <div className="flex items-baseline justify-between">
-      <span className="text-[0.58rem] uppercase tracking-[0.22em] text-faint">{title}</span>
-      <span className="font-mono text-[0.54rem] uppercase tracking-[0.16em] text-copper">{sub}</span>
+      <span className="text-[0.7rem] uppercase tracking-[0.1em] text-faint">{title}</span>
+      <span className="font-mono text-[0.7rem] uppercase tracking-[0.08em] text-copper">{sub}</span>
     </div>
   );
   const cls = "flex flex-col gap-4 bg-canvas px-5 py-5";
@@ -173,7 +179,7 @@ function GravityWell({ dots }: { dots: { diff: number; year: number }[] }) {
             y={100 - ring.r - 2}
             textAnchor="middle"
             className="fill-faint"
-            style={{ fontSize: 6, letterSpacing: 0.5 }}
+            style={{ fontSize: 9, letterSpacing: 0.5 }}
           >
             {ring.label}
           </text>
@@ -196,7 +202,7 @@ function GravityWell({ dots }: { dots: { diff: number; year: number }[] }) {
       })}
 
       {dots.length === 0 && (
-        <text x={100} y={103} textAnchor="middle" className="fill-faint" style={{ fontSize: 7, letterSpacing: 1 }}>
+        <text x={100} y={103} textAnchor="middle" className="fill-faint" style={{ fontSize: 9, letterSpacing: 1 }}>
           NO RIVALRY DATA
         </text>
       )}
@@ -224,7 +230,7 @@ function GhostBracket({
       <div className="flex h-24 flex-col justify-center gap-2">
         <BracketNode team={teamA} dim />
         <BracketNode team={teamB} dim />
-        <p className="pt-1 text-[0.54rem] uppercase tracking-[0.18em] text-faint">
+        <p className="pt-1 text-[0.7rem] uppercase tracking-[0.08em] text-faint">
           Lineage activates in knockout rounds
         </p>
       </div>
@@ -265,7 +271,7 @@ function GhostBracket({
         className="flex shrink-0 items-center border border-copper/70 px-2.5 py-3 text-center"
         style={{ filter: `drop-shadow(0 0 6px ${COPPER}44)` }}
       >
-        <span className="text-[0.5rem] font-semibold uppercase leading-tight tracking-[0.16em] text-copper">
+        <span className="text-[0.7rem] font-semibold uppercase leading-tight tracking-[0.08em] text-copper">
           Next
           <br />
           Prospective
@@ -292,7 +298,7 @@ function BracketNode({
   return (
     <div
       className={`flex items-center justify-between gap-2 border px-2.5 py-1.5 transition-opacity ${
-        dim ? "border-line/60 opacity-40" : fav ? "border-copper/70" : "border-line/60 opacity-20"
+        dim ? "border-line/60" : fav ? "border-copper/70" : "border-line/60"
       }`}
       style={fav ? { filter: `drop-shadow(0 0 5px ${COPPER}55)` } : undefined}
     >
@@ -302,7 +308,7 @@ function BracketNode({
         {code}
       </span>
       {pct !== undefined && (
-        <span className={`font-mono text-[0.56rem] ${fav ? "text-copper" : "text-faint"}`}>
+        <span className={`font-mono text-[0.7rem] ${fav ? "text-copper" : "text-faint"}`}>
           {Math.round(pct * 100)}%
         </span>
       )}

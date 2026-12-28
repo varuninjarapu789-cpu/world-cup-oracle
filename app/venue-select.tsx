@@ -93,7 +93,7 @@ export function VenueSelect({
           type="button"
           onClick={() => commit(opt)}
           onMouseEnter={() => setActive(index)}
-          className={`flex w-full min-w-0 items-center justify-between gap-3 px-4 py-2 text-left font-mono text-[0.74rem] uppercase tracking-[0.08em] transition-colors ${
+          className={`flex w-full min-w-0 items-center justify-between gap-3 px-4 py-2 text-left font-mono text-[0.8rem] uppercase tracking-[0.08em] transition-colors ${
             isActive ? "bg-surface text-ink" : "text-muted"
           }`}
         >
@@ -111,7 +111,7 @@ export function VenueSelect({
         onClick={toggle}
         aria-haspopup="listbox"
         aria-expanded={open}
-        className="group flex items-center gap-1.5 font-mono text-[0.62rem] uppercase tracking-[0.22em] text-muted transition-colors hover:text-ink"
+        className="group flex items-center gap-1.5 font-mono text-[0.75rem] uppercase tracking-[0.1em] text-muted transition-colors hover:text-ink"
       >
         <span className="border-b border-dashed border-transparent group-hover:border-line">{value}</span>
         <span
@@ -134,11 +134,11 @@ export function VenueSelect({
             onKeyDown={onKeyDown}
             placeholder="SEARCH VENUES…"
             aria-label="Search venues"
-            className="w-full border-b border-line bg-transparent px-4 py-3 font-mono text-sm uppercase tracking-[0.14em] text-ink placeholder:text-faint focus:outline-none"
+            className="w-full border-b border-line bg-transparent px-4 py-3 font-mono text-sm uppercase tracking-[0.08em] text-ink placeholder:text-faint focus:outline-none"
           />
           <ul role="listbox" className="max-h-64 overflow-auto py-1">
             {flat.length === 0 && (
-              <li className="px-4 py-3 font-mono text-xs uppercase tracking-[0.14em] text-faint">
+              <li className="px-4 py-3 font-mono text-xs uppercase tracking-[0.08em] text-faint">
                 No match
               </li>
             )}
@@ -163,7 +163,7 @@ function SectionLabel({ children, bordered }: { children: React.ReactNode; borde
   return (
     <li
       aria-hidden
-      className={`px-4 pb-1.5 pt-2.5 font-mono text-[0.54rem] uppercase tracking-[0.2em] text-faint ${
+      className={`px-4 pb-1.5 pt-2.5 font-mono text-[0.7rem] uppercase tracking-[0.08em] text-faint ${
         bordered ? "mt-1 border-t border-line/60 pt-3" : ""
       }`}
     >
